@@ -2,6 +2,74 @@
 
 _Append-only. Newest first._
 
+## [2026-11-18] ingest | perplexity-context-api
+
+Perplexity Context API launch post (2026-11-17), browser render after a 403; evaluation chart uncaptured.
+Raw: research/raw/2026-11-18/perplexity-context-api/
+Synthesis: none (no existing page covers agent web tooling).
+
+## [2026-11-18] refresh | openai-models-index
+
+Re-captured the OpenAI models index; GPT-6.2 Astra and Sol now featured and in the start-here line; older models moved off the index. Raw: research/raw/2026-11-18/openai-models-index/. Entry in research/updates.md.
+
+## [2026-11-18] ingest | qwen4-max-qwencloud-model-page
+
+Qwen4-Max QwenCloud model page (rolling), browser render; prices, limits, built-in tools.
+Raw: research/raw/2026-11-18/qwen4-max-qwencloud-model-page/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-11-18] ingest | qwen4-max
+
+Qwen4-Max launch post (2026-11-15), browser render; 16-panel benchmark chart and token-efficiency chart transcribed; three figures failed to download.
+Raw: research/raw/2026-11-18/qwen4-max/
+Synthesis: research/references/frontier-models-2026 (November 18 section; Agents' Last Exam contradiction extended).
+
+## [2026-11-18] ingest | openai-api-changelog
+
+OpenAI API changelog (rolling), from the .md export; November 2026 entries on the source page, full export in raw.
+Raw: research/raw/2026-11-18/openai-api-changelog/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-11-18] ingest | using-gpt-6-2
+
+Using GPT-6.2 migration and prompting guide, from the .md export.
+Raw: research/raw/2026-11-18/using-gpt-6-2/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-11-18] ingest | gpt-6-2-sol
+
+GPT-6.2 Sol API model page, from the .md export.
+Raw: research/raw/2026-11-18/gpt-6-2-sol/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-11-18] ingest | gpt-6-2-astra
+
+GPT-6.2 Astra API model page, from the .md export.
+Raw: research/raw/2026-11-18/gpt-6-2-astra/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-10-26] refresh | openai-models-index
+
+Re-captured the OpenAI models index; new featured lineup and start-here routing. Raw: research/raw/2026-10-26/openai-models-index/. Entry in research/updates.md.
+
+## [2026-10-26] ingest | gpt-6-1-terra-system-card-addendum
+
+Addendum to GPT-6 Astra System Card: GPT-6.1 Terra; 31 figure images saved; tables 1–4 and 6 uncaptured.
+Raw: research/raw/2026-10-26/gpt-6-1-terra-system-card/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-10-26] ingest | gpt-6-1-terra
+
+GPT-6.1 Terra API model page, from the clean .md export.
+Raw: research/raw/2026-10-26/gpt-6-1-terra/
+Synthesis: research/references/frontier-models-2026.
+
+## [2026-10-26] ingest | introducing-gpt-6-1-terra
+
+Introducing GPT-6.1 Terra (OpenAI launch post); six charts transcribed from embedded Vega-Lite data.
+Raw: research/raw/2026-10-26/introducing-gpt-6-1-terra/
+Synthesis: research/references/frontier-models-2026 (new October 26 section; Agents' Last Exam contradiction flagged against kimi-k3-1-pro).
+
 ## [2026-10-23] ingest | kimi-api-chat-pricing
 
 Model Inference Pricing Explanation - Kimi API Platform (rolling page); price tables recovered from the saved HTML's MDX payload.

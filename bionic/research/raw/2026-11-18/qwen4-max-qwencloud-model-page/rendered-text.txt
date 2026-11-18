@@ -1,0 +1,210 @@
+Overview
+Features
+Pricing
+Rate Limits & Context
+Built-in Tools
+API Reference
+Model Marketplace
+Qwen4-Max
+NEW
+qwen4-max
+Copy success!
+Try AI
+Call API
+Add to Compare
+Overview
+Text & Code
+Non-Real-Time Image Understanding
+Non-Real-Time Video Understanding
+
+Qwen4-Max is the next-generation flagship multimodal model in the Qwen family, combining text generation, image and video understanding, and deep reasoning. It is designed for coding, office productivity, frontend design, and complex agentic tasks. With support for web search, tool calling, and structured outputs, along with compatibility with the OpenAI and Anthropic APIs, it enables developers to build intelligent applications capable of multimodal understanding and task execution.
+
+Input
+Text
+Image
+Video
+Output
+Text
+Features
+Prefix Completion
+Enable Partial Mode when calling the Qwen API to make the model continue strictly from your provided prefix text.View docs
+Function Calling
+Use function calling to connect large language models with external tools and systems.View docs
+Cache
+Context Cache stores shared prefixes for long-context requests to reduce repeated computation, improve latency, and lower cost.View docs
+Structured Outputs
+Structured Outputs help ensure the model returns a JSON string in the expected format.View docs
+Batches
+Asynchronously process requests in batches to reduce costs.View docs
+Web Search
+Enable web search so the model can answer with real-time retrieved data.View docs
+Fine-tuning
+Train models on sample data to better adapt them to specific tasks.View docs
+Pricing
+Models
+Built-in Tools
+Input
+$
+1.5
+Per 1M tokens
+Output
+$
+4.5
+Per 1M tokens
+Input(Implicit Cache)
+$
+0.075
+Per 1M tokens
+5-Minute Explicit Cache Creation
+$
+1.875
+Per 1M tokens
+1-Hour Explicit Cache Creation
+$
+3
+Per 1M tokens
+Explicit Cache Read
+$
+0.075
+Per 1M tokens
+Rate Limits & Context
+Max Input
+991K
+Max Output
+131K
+Max Input (Thinking)
+983K
+Max Output (Thinking)
+262K
+Context
+1M
+Max Reasoning
+262K
+TPM
+Tokens Per Minute
+5000000
+Built-in Tools
+code_interpreter
+Responses API
+i2i_search
+Responses API
+t2i_search
+Responses API
+web_extractor
+Responses API
+web_search
+Responses API
+web_fetch
+Anthropic API
+web_search
+Anthropic API
+API Reference
+Call API
+OpenAI
+DashScope
+Python
+Node.js
+cURL
+ResponsesAPI
+CompletionsAPI
+Copy success!
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1",
+)
+
+response = client.responses.create(
+    model="qwen4-max",
+    input="Which is larger, 9.9 or 9.11?",
+    extra_body={
+        "enable_thinking": True  # Enable thinking mode
+    }
+)
+
+# Iterate through output items
+for item in response.output:
+    if item.type == "reasoning":
+        # Print reasoning summary
+        print("[Reasoning]")
+        for summary in item.summary:
+            print(summary.text[:500])  # Truncate to first 500 chars
+        print()
+    elif item.type == "message":
+        # Print final answer
+        print("[Answer]")
+        print(item.content[0].text)
+Free Quota
+1M tokens remaining
+100%
+Sign in to track usage
+Input:
+Text
+Image
+Video
+Output:
+Text
+Features:
+Prefix Completion
+Function Calling
+Cache
+Structured Outputs
+Web Search
+Input Price:
+$
+1.5/M tokens
+Output Price:
+$
+4.5/M tokens
+RPM:
+-
+TPM:
+5000000
+Max Input:
+991K
+Max Output:
+131K
+Context Window:
+1M
+Version Tag:
+MAJOR
+Model Author:
+Alibaba
+Inference Provider:
+alibaba-cloud-modelstudio
+Updated:
+Nov 15, 2026
+Qwen4-Max
+NEW
+qwen4-max
+Copy success!

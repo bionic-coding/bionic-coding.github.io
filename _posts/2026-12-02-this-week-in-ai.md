@@ -2,7 +2,7 @@
 layout: post
 title: "This Week in AI — December 2, 2026"
 date: 2026-12-02
-description: "GLM-5.4 reaches OpenRouter, Gemini’s new rates make Neon cheaper than Carbon, and I share how I split a build between Codex, Crux, and Claude Code."
+description: "GLM-5.4 reaches OpenRouter, José Valim brings Lean proofs to Elixir and Erlang with Lynx, and Gemini’s new rates make Neon cheaper than Carbon."
 tags: [model-news, weekly, glm, gemini]
 ---
 
@@ -17,6 +17,17 @@ The price depends on who serves the request. Z.ai’s own route on OpenRouter li
 
 - [**Z.ai’s GLM-5.4 announcement** (Nov 23)](https://z.ai/blog/glm-5.4) covers the model’s native vision and coding work.
 - [OpenRouter’s GLM-5.4 listing (Dec 2)](https://openrouter.ai/z-ai/glm-5.4) breaks out the rates by provider.
+
+## José Valim brings Lean proofs to Elixir and Erlang
+
+One trend I’m watching is asking coding agents to write a proof alongside the code. Mistral released Leanstral in March, a coding agent built for the Lean proof assistant. José Valim, the creator of Elixir and one of the people behind Tidewave, is coming at this from the language side with his latest project, Lynx.
+
+José gives a sorting example that gets at why the human still has a job here. Say I ask an agent to prove that the output of my sort function is in order. A function that returns an empty list every time satisfies that rule. I also want every input value to appear in the output exactly as often as it went in.
+
+With Lynx I can write those rules in Elixir or Erlang. Lynx translates the rules and the functions they cover into Lean. A coding agent can write the proof, and Lean checks whether it holds for every input the rules allow. In an Elixir project, I can run that check alongside my tests with `mix test`.
+
+- [**José Valim’s introduction to Lynx** (Dec 1)](https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean) walks through a proof and explains which parts of the Erlang runtime Lynx models.
+- [Mistral’s Leanstral announcement (Mar 16)](https://mistral.ai/news/leanstral/) describes its work on agents that write Lean proofs.
 
 ## Argon and Carbon both got too expensive for me
 

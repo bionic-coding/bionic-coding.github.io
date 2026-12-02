@@ -6,7 +6,7 @@ description: "I'm trying Gemini 4 Argon at its introductory price, and we're wor
 tags: [model-news, weekly, gemini, claude-code, opencode, crux]
 ---
 
-I've started giving Gemini 4 Argon some of my regular work. Meanwhile, two changes to the tools I use with Crux caught my attention this week. Claude Code mods can ask me for a decision while an agent is working, and OpenCode 2 can keep a job running while I give it the next one.
+I've started trying Gemini 4 Argon some work. Meanwhile, Claude Code mods give me a better integration point, and OpenCode 2 can keep a job running while I give it the next one.
 
 ## Gemini 4 Argon's introductory price runs through November
 
@@ -47,6 +47,6 @@ We're planning a Crux plugin for OpenCode 2 that can customize its terminal inte
 
 ## What I'm actually using
 
-Argon is earning a place in my rotation at the introductory price. My question for December is what a finished job costs once I've counted the retries and my own review time.
+Argon is in my rotation at the introductory price. When the price doubles in December I will shift off of it - it's not worth the extra cost.
 
 With Crux, the part of mods I'm most interested in is the pause. When an agent reaches a decision I need to make, I'd like to see the question while my answer can still change what it does next.

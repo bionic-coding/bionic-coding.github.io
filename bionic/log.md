@@ -2,6 +2,12 @@
 
 _Append-only. Newest first._
 
+## [2026-11-18] ingest | gemini-4-neon
+
+Gemini 4 Neon launch post (2026-11-18); benchmark table, cost-per-task chart, and family figure transcribed; model card and cyber charts uncaptured.
+Raw: research/raw/2026-11-18/gemini-4-neon/
+Synthesis: research/references/frontier-models-2026.
+
 ## [2026-11-18] ingest | perplexity-context-api
 
 Perplexity Context API launch post (2026-11-17), browser render after a 403; evaluation chart uncaptured.

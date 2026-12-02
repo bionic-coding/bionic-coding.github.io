@@ -2,7 +2,7 @@
 
 _Last updated: 2026-11-18_
 
-## Research (95 sources, 12 synthesis pages)
+## Research (96 sources, 12 synthesis pages)
 
 See [[research/index]].
 

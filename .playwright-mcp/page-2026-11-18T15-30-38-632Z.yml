@@ -1,0 +1,489 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - img "logo" [ref=e10] [cursor=pointer]
+        - generic [ref=e11]:
+          - generic [ref=e12] [cursor=pointer]: Qwen
+          - generic [ref=e13] [cursor=pointer]: Qwen Code
+          - generic [ref=e14] [cursor=pointer]: Research
+          - generic [ref=e15] [cursor=pointer]: API Platform
+          - generic [ref=e16] [cursor=pointer]: Ambassador
+      - generic [ref=e17]:
+        - generic [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: EN
+          - generic [ref=e20]: 
+        - button "Download" [ref=e21] [cursor=pointer]
+        - button "Try Qwen " [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]: Try Qwen
+          - generic [ref=e25]: 
+    - generic [ref=e27]: 
+  - generic [ref=e31]:
+    - document [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e38]:
+          - 'heading "Qwen4-Max: Your New Teammate Has Arrived" [level=1] [ref=e39]'
+          - generic [ref=e40]: 2026/11/15 · 16 minute · 3114 words · QwenTeam丨Translations:简体中文
+        - main [ref=e41]:
+          - article [ref=e42]:
+            - generic [ref=e43]:
+              - figure [ref=e44]:
+                - generic [ref=e49]:
+                  - generic [ref=e51] [cursor=pointer]
+                  - generic [ref=e52]:
+                    - generic [ref=e53] [cursor=pointer]: 
+                    - generic [ref=e55] [cursor=pointer]: 
+              - paragraph [ref=e58]:
+                - link "QWEN STUDIO ↗" [ref=e59] [cursor=pointer]:
+                  - /url: https://chat.qwen.ai
+                - link "DISCORD ↗" [ref=e60] [cursor=pointer]:
+                  - /url: https://discord.gg/yPEP2vHTu4
+              - paragraph [ref=e61]: Today, we are introducing Qwen4-Max, your new AI teammate for work, creativity, and discovery. Qwen4-Max is built on the new Qwen4 architecture, with a 2.4-trillion-parameter backbone, native vision capabilities, and a one-million-token context window.
+              - paragraph [ref=e62]: Qwen4-Max advances real-world productivity through greater proficiency with professional tools, stronger long-horizon task execution, and higher-quality deliverables. It can take on a wide range of creative and professional work, spanning 3D modeling, game development, precision manufacturing, finance, law, healthcare, and frontier scientific discovery. As a 24/7 AI teammate, Qwen4-Max keeps the big picture in view and moves projects forward, bringing ambitious ideas closer to reality and opening new ways for people and AI to work together.
+              - figure "Comprehensive performance comparison across coding, work, and long-horizon tasks. Qwen4-Max represents a significant step up from Qwen3.8-Max, delivering stronger performance across nearly every capability we evaluated. See Footnotes for evaluation details." [ref=e63]:
+                - img "Comprehensive Performance Comparison Across Coding, Work, and Long-Horizon Tasks." [ref=e64]
+                - paragraph [ref=e66]:
+                  - text: Comprehensive performance comparison across coding, work, and long-horizon tasks. Qwen4-Max represents a significant step up from Qwen3.8-Max, delivering stronger performance across nearly every capability we evaluated. See
+                  - link "Footnotes" [ref=e67] [cursor=pointer]:
+                    - /url: "#footnotes"
+                  - text: for evaluation details.
+              - paragraph [ref=e68]:
+                - strong [ref=e69]: Token efficiency and cost.
+                - text: "Qwen4-Max outperforms Qwen3.8-Max with fewer tokens: on"
+                - link "Work360" [ref=e70] [cursor=pointer]:
+                  - /url: "#work360"
+                - text: ", token usage drops by approximately"
+                - strong [ref=e71]: 24%
+                - text: and
+                - strong [ref=e72]: 35%
+                - text: at Xhigh and High effort, respectively; on Terminal-Bench 4.0, the reductions are approximately
+                - strong [ref=e73]: 48%
+                - text: and
+                - strong [ref=e74]: 49%
+                - text: ", respectively. We have also lowered API prices compared with Qwen3.8-Max, with particularly large reductions in cached-input pricing. In our Work360 evaluation, the average cost per task drops from $4.43 to $1.67 — a"
+                - strong [ref=e75]: 62%
+                - text: reduction.
+              - figure [ref=e76]:
+                - img "Token efficiency on Work360 and Terminal-Bench 4.0." [ref=e77]
+              - heading "Pre-training" [level=2] [ref=e78]
+              - paragraph [ref=e79]:
+                - text: Qwen4-Max is built on a
+                - strong [ref=e80]: new architecture for the Qwen4 series
+                - text: ", with"
+                - strong [ref=e81]: 2.4T backbone parameters, 71B activated per token, and an additional 328B N-gram Embedding parameters
+                - text: . The architecture systematically upgrades the sparse MoE model across
+                - strong [ref=e82]: attention, residual connections, and embeddings
+                - text: ", improving computational efficiency, model capacity, and training stability:"
+              - list [ref=e83]:
+                - listitem [ref=e84]:
+                  - strong [ref=e85]: "GDN + Qwen Sparse Attention (QSA):"
+                  - text: Three Gated DeltaNet layers compress history into fixed-size states for every QSA layer. QSA uses a lightweight indexer to select relevant context at micro-block granularity, reducing both attention and indexing costs for long sequences.
+                - listitem [ref=e86]:
+                  - strong [ref=e87]: "Gated Residual (GR):"
+                  - text: Four parallel residual branches use dynamic read and write gates to strengthen information flow across layers and improve training stability.
+                - listitem [ref=e88]:
+                  - strong [ref=e89]: "N-gram Embedding:"
+                  - text: Context-based lookups provide representations of local token patterns at the second layer, expanding model capacity with little additional computation.
+              - figure "Qwen4-Max architecture." [ref=e90]:
+                - img "Qwen4-Max architecture with GDN and QSA layers, four Gated Residual branches, and N-gram Embedding."
+                - paragraph [ref=e92]: Qwen4-Max architecture.
+              - paragraph [ref=e93]:
+                - text: Training at the 2.4T-parameter scale progressed smoothly, with loss decreasing steadily and
+                - strong [ref=e94]: no loss spikes throughout the run
+                - text: . We attribute this stability primarily to improvements in model architecture and training optimization.
+              - figure "Smooth and stable pre-training of Qwen4-Max." [ref=e95]:
+                - img "Qwen4-Max pre-training loss decreases smoothly throughout the run."
+                - paragraph [ref=e97]: Smooth and stable pre-training of Qwen4-Max.
+              - paragraph [ref=e98]:
+                - text: On in-house evaluations across
+                - strong [ref=e99]: Knowledge, Code, QA, and STEM
+                - text: ", Qwen4-Max-Base achieves the"
+                - strong [ref=e100]: lowest bits per byte (BPB) among all five evaluated checkpoints
+                - text: . It improves on Qwen3.8-Max-Base in every domain, with approximately
+                - strong [ref=e101]: 5–13% lower BPB
+                - text: while activating
+                - strong [ref=e102]: 25% fewer parameters
+                - text: .
+              - 'figure "In-house evaluations: 10 × BPB, lower is better. GLM-5.3 and Kimi-K3.1-Pro are post-trained checkpoints, which may affect comparisons with base models." [ref=e103]':
+                - img "Qwen4-Max-Base achieves the lowest BPB across Knowledge, Code, QA, and STEM among five evaluated checkpoints."
+                - paragraph [ref=e105]: "In-house evaluations: 10 × BPB, lower is better. GLM-5.3 and Kimi-K3.1-Pro are post-trained checkpoints, which may affect comparisons with base models."
+              - heading "Real-World Productivity" [level=2] [ref=e106]
+              - paragraph [ref=e107]: Qwen4-Max brings stronger creative and professional capabilities to complex workflows across industries, delivering high-quality, usable results—your new AI teammate for real-world productivity.
+              - heading "Industrial and Professional Work" [level=3] [ref=e108]
+              - paragraph [ref=e109]: To strengthen the model’s collaborative capabilities across industrial and professional workflows, we developed Work360, a comprehensive framework for modeling and categorizing complex work scenarios. Its hierarchical taxonomy spans 26 Tier-1 domains, 182 Tier-2 subdomains, and 721 Tier-3 specialized fields, providing broad coverage with fine-grained distinctions across industries and professions. Building on this taxonomy, we developed the Work360 benchmark to evaluate performance on challenging industry tasks. In the latest evaluation, Qwen4-Max scored 52.69, up from 47.74 for Qwen3.8-Max, marking a substantial improvement over the previous generation. Qwen4-Max combines broader industry coverage with stronger professional task execution and collaboration, making it a more capable and versatile tool for real-world productivity.
+              - generic [ref=e110]:
+                - tablist [ref=e112]:
+                  - tab "Comprehensive Coverage" [selected] [ref=e113] [cursor=pointer]
+                  - tab "Model Comparison" [ref=e114] [cursor=pointer]
+                  - tab "Task Samples" [ref=e115] [cursor=pointer]
+                - generic [ref=e117]:
+                  - generic [ref=e118]: Expand
+                  - iframe [ref=e120]:
+                    - 'main "WORK360: 26 domains, 182 categories, 721 specialized fields" [ref=f1e2]':
+                      - generic:
+                        - generic:
+                          - heading [level=1]
+                        - generic:
+                          - strong
+                      - tabpanel "Broad Coverage" [ref=f1e4]:
+                        - generic:
+                          - generic:
+                            - 'img "WORK360: a world of expertise 6 industry families, 26 domains, 182 categories and 721 specialized fields."':
+                              - group "Industry families and color legend":
+                                - generic "DIGITAL INFORMATION"
+                                - generic "PROFESSIONAL KNOWLEDGE"
+                                - generic "CONSUMER SERVICES"
+                                - generic "PUBLIC SERVICES"
+                                - generic "ORGANIZATIONAL MANAGEMENT"
+                                - generic "PRIMARY & SECONDARY INDUSTRIES"
+                              - generic:
+                                - generic "Design"
+                                - generic "Cross-domain Coding"
+                                - generic "Data Analysis"
+                                - generic "Cybersecurity"
+                                - generic "Finance"
+                                - generic "Audit & Assurance"
+                                - generic "Law"
+                                - generic "Consulting"
+                                - generic "Logistics"
+                                - generic "E-commerce"
+                                - generic "Travel & Tourism"
+                                - generic "Entertainment"
+                                - generic "Marketing"
+                                - generic "Education"
+                                - generic "Healthcare"
+                                - generic "Scientific Research"
+                                - generic "Public Administration"
+                                - generic "Human Resources"
+                                - generic "Administration"
+                                - generic "Product Management"
+                                - generic "Office Productivity"
+                                - generic "Agriculture"
+                                - generic "Energy"
+                                - generic "Manufacturing"
+                                - generic "Architecture"
+                                - generic "Semiconductors"
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: Work360
+                              - generic:
+                                - paragraph:
+                                  - generic: 360° Industry Coverage.
+                      - group "Playback controls" [ref=f1e5]:
+                        - generic [ref=f1e6]: 00 / 5.0
+                        - button "Replay presentation" [ref=f1e7] [cursor=pointer]:
+                          - generic [aria-hidden] [ref=f1e8]: 
+                        - button "Pause presentation" [ref=f1e9] [cursor=pointer]:
+                          - generic [aria-hidden] [ref=f1e10]: 
+                        - button "This presentation has no audio" [disabled] [ref=f1e11]
+                      - slider "Playback progress" [ref=f1e16] [cursor=pointer]: "0"
+                      - status [ref=f1e17]: 26 domains
+              - heading "3D Modeling and Generation" [level=3] [ref=e121]
+              - 'heading "Blender: 3D Modeling and Scene Creation" [level=4] [ref=e122]'
+              - paragraph [ref=e123]: Qwen4-Max demonstrates strong 3D creation capabilities. It uses Blender to carry out geometry modeling, scene assembly, material setup, lighting, and rendering, progressively turning creative ideas into detailed 3D works with a distinct visual style. Across architecture, interiors, natural landscapes, and science-fiction scenes, it demonstrates an integrated understanding of spatial layout, object structure, and visual appearance.
+              - paragraph [ref=e124]: These 3D assets are in practical used in games and brought into physical objects through 3D printing. This illustrates the model’s potential to connect digital creation with downstream production workflows, supporting design exploration, content creation, and prototyping.
+              - figure [ref=e125]:
+                - generic [ref=e130]:
+                  - generic [ref=e132] [cursor=pointer]
+                  - generic [ref=e133]:
+                    - generic [ref=e134] [cursor=pointer]: 
+                    - generic [ref=e136] [cursor=pointer]: 
+              - 'heading "GameDev: Create Games with Real Engines" [level=4] [ref=e139]'
+              - paragraph [ref=e140]: Qwen4-Max works fluently with leading game engines, including Unity, Unreal Engine, and Godot. From a single natural-language brief, it handles scene construction, gameplay logic, integration of suitable external assets, material setup, HUD design, and visual effects to deliver a playable game. During development, it runs the game and uses visual and interaction feedback to refine camera tracking, character animation, hit feedback, lighting, and pacing. Through repeated testing and iteration, it brings scenes, gameplay, and sound together into a cohesive 3D game experience.
+              - group "Choose a game video" [ref=e141]:
+                - radio "Meow of Magic" [ref=e142]
+                - radio "Yun Guan Xing" [ref=e143]
+                - radio "Flying Racer" [ref=e144]
+                - generic [ref=e145]:
+                  - generic "Meow of Magic" [ref=e146] [cursor=pointer]
+                  - generic "Yun Guan Xing" [ref=e147] [cursor=pointer]
+                  - generic "Flying Racer" [ref=e148] [cursor=pointer]
+                - generic [ref=e149]:
+                  - figure "Meow of Magic" [ref=e150]:
+                    - generic [ref=e153]:
+                      - generic [ref=e156] [cursor=pointer]: 
+                      - generic [ref=e159]:
+                        - generic [ref=e161] [cursor=pointer]
+                        - generic [ref=e162]:
+                          - generic [ref=e163] [cursor=pointer]: 
+                          - generic [ref=e165]:
+                            - generic [ref=e166]: 00:00
+                            - generic [ref=e167]: /
+                            - generic [ref=e168]: 00:52
+                          - generic [ref=e169] [cursor=pointer]: 
+                          - generic [ref=e172] [cursor=pointer]: 
+                    - generic [ref=e174]:
+                      - generic [ref=e175]: Meow of Magic
+                      - paragraph [ref=e176]: Qwen4-Max built a cat-mage adventure in Unreal Engine. Players cast spells, choose upgrades, and take on waves of enemies and bosses.
+                  - text:        
+              - 'heading "Automotive Manufacturing: From Production Line Planning to Efficient Part Design and Machining" [level=4] [ref=e177]'
+              - paragraph [ref=e178]: In real production environments at SANF and Pacific Union, Qwen4-Max demonstrates end-to-end capabilities spanning automotive production-line planning, part design, and machining verification. By connecting design generation, tool execution, and feedback-based validation, it delivers measurable efficiency gains.
+              - paragraph [ref=e179]: At the production-line level, Qwen4-Max uses 2D layouts and process parameters to build 3D production-line models from an existing equipment library, simulate cycle times, and perform PLC virtual commissioning. At the part level, it models and designs car-door assemblies, friction wheels, and other components, while assisting with machining process planning, toolpath generation, and simulation-based verification. Through feedback-driven iteration, it identifies overcuts and insufficient material removal before machining begins. In this showcase, the manual effort required to program a single workpiece fell from approximately 475 minutes to 24 minutes, a reduction of about 95%.
+              - figure [ref=e180]:
+                - generic [ref=e185]:
+                  - generic [ref=e187] [cursor=pointer]
+                  - generic [ref=e188]:
+                    - generic [ref=e189] [cursor=pointer]: 
+                    - generic [ref=e191] [cursor=pointer]: 
+              - heading "Agentic Video Production" [level=3] [ref=e194]
+              - paragraph [ref=e195]: With Qwen4 and WonderClip, you can build an end-to-end video creation workflow — from refining storyboard scripts and constructing static assets to animating cameras in blockouts, rendering them into individual clips, and editing them into a cohesive, multi-scene film.
+              - paragraph [ref=e196]: The powerful language, multimodal, and agentic capabilities of Qwen4 bring knowledge integration, controllability, and stability to complex video creation. Knowledge is incorporated into generative models through text prompts or reference images, helping the generated content better reflect the creator’s knowledge and reasoning. Parametric blockouts ensure consistent geometry, scale, and spatial relationships across complex static assets. They also enable precise control over camera paths and the timing of actions and events. Natural-language interaction, combined with controllable previsualization, makes the final results more predictable and interpretable.
+              - figure [ref=e197]:
+                - generic [ref=e202]:
+                  - generic [ref=e204] [cursor=pointer]
+                  - generic [ref=e205]:
+                    - generic [ref=e206] [cursor=pointer]: 
+                    - generic [ref=e208] [cursor=pointer]: 
+              - 'heading "FDE in Action: Finance, Law & Healthcare" [level=3] [ref=e211]'
+              - paragraph [ref=e212]: Qwen4-Max supports complex work in high-barrier scenarios such as financial investment research, legal due diligence, and clinical healthcare. Beyond processing sprawling raw data, it executes deep logical deduction and evidence-chain traceability—truly achieving a leap from “information retrieval” to “professional-grade delivery.”
+              - paragraph [ref=e213]:
+                - strong [ref=e214]: Financial investment research
+                - text: ": Qwen4 adeptly invokes"
+                - strong [ref=e215]: 90 MCP tools
+                - text: to comprehensively acquire market quotes, financials, interest rates, and dividend data across A-shares, HK and US equities, bonds, funds, and derivatives, while integrating search to cross-check public disclosures. For more complex research tasks, it tracks industry supply-demand dynamics and changes in new orders, assesses macro interest rates and credit spreads, evaluates the equity-bond yield spread, and conducts multi-factor backtesting to gauge style exposures.
+              - paragraph [ref=e216]:
+                - text: "In the CSI 300 index derivatives case, it combines financing costs, dividend yields, and contract maturities to calculate the theoretical futures basis, analyze the actual discount to spot, and examine the spread between implied and historical volatility. Ultimately, deliverables are generated as Excel workbooks and editable PowerPoint decks, backed by dual traceability mechanisms:"
+                - strong [ref=e217]: first, verifiable sources
+                - text: ", where clicking hyperlinks within cells leads directly to the original data source; and"
+                - strong [ref=e218]: second, chart-to-workbook alignment
+                - text: ", where PowerPoint charts map one-to-one to the underlying Excel workbook, enabling analysts to trace back from the presentation to verify exact figures and formulas."
+              - paragraph [ref=e219]:
+                - strong [ref=e220]: Pre-IPO legal due diligence
+                - text: ": Qwen4-Max demonstrates exceptional ability to handle complex, long-horizon legal work. Faced with 198 inconsistently formatted and named working papers supplied by the client in batches, the model effectively filters out noise,"
+                - strong [ref=e221]: renames and categorizes the files by substantive content
+                - text: into 14 folders, and automatically compiles a working paper index. It also proactively searches public records covering business registration, intellectual property, judicial records and credit records,
+                - strong [ref=e222]: cross-checking these sources
+                - text: against the working papers to verify facts concerning the issuer. For core risk control, the model
+                - strong [ref=e223]: scrutinizes contractual provisions and analyzes legal risks
+                - text: ", accurately identifying potential concerns such as reinstatement clauses in valuation adjustment mechanism (VAM) agreements and providing actionable remedial recommendations. Ultimately, it delivers a comprehensive report meeting rigorous professional standards:"
+                - strong [ref=e224]: 86 pages, over 60,000 Chinese characters
+                - text: ", 12 review areas including corporate history and shareholding structure, and 14 specific legal issues."
+                - strong [ref=e225]: Every conclusion is backed by working paper citations
+                - text: for full traceability, drastically boosting efficiency and empowering legal counsel to focus on core risk judgments.
+              - paragraph [ref=e226]:
+                - strong [ref=e227]: Critical care
+                - text: ": Patients often present with multiple complications and rapidly changing clinical status. Frequent diagnostic testing generates a massive volume of heterogeneous medical data—dozens of lab reports, over 10,000 Chinese characters of progress notes, multiple sets of physician orders, and 1,433 original medical images. The patient in this video developed ventricular fibrillation after carotid artery stenting and was successfully resuscitated, only to experience chest pain post-extubation and require reintubation on Day 6. Within a single conversation, Qwen4 reviews the entire complex medical record, completing an end-to-end workflow from information extraction to clinical decision support:"
+                - strong [ref=e228]: querying lab values
+                - text: (accurately locating specific CRP results across multiple dates),
+                - strong [ref=e229]: structuring the clinical course
+                - text: (aligning six days of complex events into a coherent timeline),
+                - strong [ref=e230]: interpreting imaging
+                - text: (categorizing studies into six imaging series, pinpointing the target chest CT, and deploying multiple subagents to simultaneously review hundreds of original slices to identify bilateral dependent consolidation, fully consistent with the attending physician’s diagnosis), and
+                - strong [ref=e231]: supporting decisions
+                - text: (synthesizing multimodal clinical evidence to propose four management recommendations that correspond point by point with the physician’s actual orders that day). Through close integration into the clinical workflow, the model efficiently consolidates evidence from multiple sources to provide reliable, actionable support for frontline clinical decision-making.
+              - generic [ref=e232]:
+                - tablist [ref=e234]:
+                  - tab "Finance" [selected] [ref=e235] [cursor=pointer]
+                  - tab "Law" [ref=e236] [cursor=pointer]
+                  - tab "Healthcare" [ref=e237] [cursor=pointer]
+                - generic [ref=e243]:
+                  - generic [ref=e245] [cursor=pointer]
+                  - generic [ref=e246]:
+                    - generic [ref=e247] [cursor=pointer]: 
+                    - generic [ref=e249] [cursor=pointer]: 
+                - text:    
+              - heading "Long-Running Agents (24/7 Agents)" [level=2] [ref=e252]
+              - paragraph [ref=e253]: Qwen4-Max powers 24/7 agents that tackle long-running tasks through autonomous planning and continuous iteration, delivering usable results in stages while keeping users in control.
+              - 'heading "Live Delivery: Continuous Delivery, Users in Control" [level=3] [ref=e254]'
+              - paragraph [ref=e255]: When users have to wait until a long-running task is finished to see the results, an agent’s mistakes can be difficult to undo. Qwen4-Max’s Live Delivery keeps long-running tasks on track through continuous delivery and real-time user guidance. The agent delivers a usable first version early, then expands and improves it through successive releases, updating its plans based on execution results and user requirements. Each release gives users a concrete basis for assessing progress and deciding what should happen next. They can step in at any point to correct mistakes or change direction, staying in control as the work progresses.
+              - paragraph [ref=e256]:
+                - text: We are also open-sourcing the
+                - link "Qwen-Live-Delivery-Plugin" [ref=e257] [cursor=pointer]:
+                  - /url: https://github.com/QwenLM/Qwen-Live-Delivery-Plugin
+                - text: . Users can install the plugin to get started with Live Delivery.
+              - figure [ref=e258]:
+                - generic [ref=e263]:
+                  - generic [ref=e265] [cursor=pointer]
+                  - generic [ref=e266]:
+                    - generic [ref=e267] [cursor=pointer]: 
+                    - generic [ref=e269] [cursor=pointer]: 
+              - 'heading "Cloud Resource Scheduling: Improving Resource Efficiency for Model Deployment, Inference, and Training" [level=3] [ref=e272]'
+              - paragraph [ref=e273]: Qwen4-Max is capable of operations research modeling, solving, and validation around complex objectives and constraints, thereby delivering high-quality optimization decision solutions. This capability has been deployed in real-world Alibaba Cloud business scenarios, achieving a closed loop in which the model autonomously iterates on and optimizes the very scheduling solutions it requires, specifically encompassing multi-model call scheduling for data annotation, online allocation and scheduling of cloud computing GPU resources, and offline rescheduling of cloud computing CPU resources.
+              - paragraph [ref=e274]: In this process, the model autonomously generates candidate algorithms based on task specifications, collaborates with MindOpt, Alibaba’s proprietary solver, to evaluate feasibility, objective values, and time consumption to obtain feedback, and then iterates toward superior strategies by modifying code and performing cross-validation. From upper-layer model invocation to underlying cloud resource scheduling, Qwen4-Max continuously evolves based on quantifiable feedback, directly optimizing the operational systems that support its own applications, inference, and training. The resulting cost reductions and improvements in resource efficiency, in turn, provide more robust computing power to support the next round of model iteration. In these respective scenarios, model call scheduling costs for data annotation were reduced by an average of 10.42% compared with the reference baseline, online GPU allocation increased whole-machine idle capacity duration by 4.62%, and in the offline CPU rescheduling scenario, the solving speed for reaching the optimal objective improved by more than 14.61 times.
+              - generic [ref=e275]:
+                - generic [ref=e276]: Expand
+                - iframe [ref=e278]
+              - heading "Promoting Scientific Discovery" [level=2] [ref=e279]
+              - 'heading "Closed-Loop Dry and Wet Lab: Qwen4 Autonomously Designs and Synthesizes a Novel Coolant Material" [level=3] [ref=e280]'
+              - paragraph [ref=e281]:
+                - text: To address the cooling challenges that next-generation high-power chips pose for data centers, Qwen4 used the integrated dry- and wet-lab environment of Deep Principle’s Mira platform to autonomously take a new coolant molecule from design through laboratory synthesis to testing and validation,
+                - strong [ref=e282]: ultimately yielding a physical sample of the material
+                - text: .
+              - paragraph [ref=e283]:
+                - text: During a continuous
+                - strong [ref=e284]: 48-hour agent run
+                - text: ", Qwen4 worked entirely on its own: it surveyed possible technical approaches, constructed a candidate space of 2.7 million molecules, and then proceeded through structural screening, MPA property prediction, first-principles calculations, retrosynthetic analysis, and experiment planning. Qwen4 went on to direct an automated wet lab to prepare reagents and carry out synthesis, separation and purification, and testing, turning molecular structures on a screen into physical samples in the lab. After"
+                - strong [ref=e285]: four iterations of a closed “molecular design → synthesis and testing → active learning” loop
+                - text: ", Qwen4 obtained a new, experimentally validated coolant molecule."
+              - paragraph [ref=e286]: From AI for materials to materials for AI infrastructure, this work explores a new materials-based path toward tackling the data-center cooling problem and demonstrates Qwen4’s capability for long-horizon scientific discovery that bridges the digital and physical worlds.
+              - figure [ref=e287]:
+                - generic [ref=e292]:
+                  - generic [ref=e294] [cursor=pointer]
+                  - generic [ref=e295]:
+                    - generic [ref=e296] [cursor=pointer]: 
+                    - generic [ref=e298] [cursor=pointer]: 
+              - 'heading "Drug Discovery: Mitigating Cognitive Decline Through Autonomous Research" [level=3] [ref=e301]'
+              - paragraph [ref=e302]: Alzheimer’s disease progressively impairs memory and cognition, placing a long-term care burden on families and society. Neuroinflammation is an important component of its pathology, and the NLRP3 inflammasome, which participates in this process, represents an important avenue for research into new intervention strategies. Focusing on this target, Qwen4-Max, working on DP Technology’s PharmMaster platform, demonstrates end-to-end capabilities spanning target research, molecular optimization and design, and computational evaluation. It goes beyond generating molecular structures, integrating literature and patent interpretation, specialized tool use, and computational feedback into an iterative scientific workflow.
+              - paragraph [ref=e303]: In this process, Qwen4-Max autonomously searches literature and patent evidence, selects a reference molecule, and establishes an evaluation baseline. It then conducts multiple rounds of structural design, property prediction, and molecular docking, using evaluation feedback to refine its optimization strategy. Finally, it combines cross-round metric comparisons with relative binding free-energy (RBFE) assessment to prioritize a candidate. Across the workflow, it makes 454 tool calls, completes 3,239 computational metric evaluations, and designs and optimizes 24 candidate molecules—connecting evidence retrieval, design generation, tool execution, and feedback-driven verification into one end-to-end process.
+              - paragraph [ref=e304]: Compared with the patent-derived starting molecule, the final prioritized molecule achieves broad improvements across multiple key computational metrics. RBFE calculations estimate its nominal binding affinity for the target at approximately 3.6 times that of the reference. This outcome has also received expert endorsement from DP Technology, whose experts consider the molecule to have substantial research value and to warrant further wet-lab validation. From a disease-associated target to a high-potential candidate molecule, Qwen4-Max combines evidence-driven design, specialized tool execution, and computational feedback, demonstrating its ability to autonomously advance long-horizon scientific research tasks, iteratively optimize molecules, and deliver valuable research outcomes.
+              - generic [ref=e305]:
+                - generic [ref=e306]: Expand
+                - iframe [ref=e308]
+              - heading "Model-Harness-Product CoDesign" [level=2] [ref=e309]
+              - paragraph [ref=e310]: Qwen4-Max is developed through close co-design across the model, agent harness, and product layers, in collaboration with the teams behind products such as Qoder. This approach defines model capabilities from real user workflows and evaluates them on end-to-end delivery, with a particular focus on everyday office work and professional design. By improving both task performance and the user experience, Qwen4-Max turns ideas into finished deliverables.
+              - generic [ref=e311]:
+                - tablist [ref=e313]:
+                  - tab "Office Work" [selected] [ref=e314] [cursor=pointer]
+                  - 'tab "Design: Landing Page" [ref=e315] [cursor=pointer]'
+                  - 'tab "Design: Portfolio" [ref=e316] [cursor=pointer]'
+                  - 'tab "Design: Mini Game" [ref=e317] [cursor=pointer]'
+                - generic [ref=e323]:
+                  - generic [ref=e325] [cursor=pointer]
+                  - generic [ref=e326]:
+                    - generic [ref=e327] [cursor=pointer]: 
+                    - generic [ref=e329] [cursor=pointer]: 
+              - heading "Safety" [level=2] [ref=e332]
+              - paragraph [ref=e333]: At Alibaba, we embed model governance—guided by our six principles for AI development (human-centeredness, inclusivity and integrity, privacy protection, safety and reliability, trustworthiness and controllability, and open co-governance)—throughout the entire model lifecycle—from initial design and research through development, training, deployment, and real-world application—ensuring responsible AI is built in by design, not added on as an afterthought. For software engineering training tasks, we have added code security checks on top of functionality checks to strengthen the model’s intrinsic secure-coding capabilities. On Last Secure Code Bench’s “code reconstruction without security hint” and “dual verification of functionality and vulnerabilities,” Qwen4-Max’s function-level pass rate for both functionality and security rose from 22.0% for the previous generation (Qwen3.8-Max) to 31.8%; the share of code generated securely and simultaneously at all three granularities—function, file, and repository—rose from 8% to 14.7%, nearly doubling. The model performs particularly well at avoiding core risks such as injection, memory safety, and broken access control, markedly reducing vulnerabilities in code generated by default and helping developers shrink the system’s attack surface at the source. For cybersecurity, we filter data according to the specific purpose of each task, retaining data for defensive tasks such as vulnerability verification, detection, and remediation, while removing data for offensive tasks aimed at enhancing attack capabilities. A review by our internal security experts of long-horizon task trajectories (including full chain-of-thought, CoT) found that Qwen4-Max’s cybersecurity defense capabilities have improved substantially, that safety against offensive uses has also been significantly strengthened. No capabilities posing large-scale cybersecurity risks have been observed. For CBRN, we designed dedicated safety data and enhanced Qwen4-Max’s safety during the safety post-training stage. In internal evaluations, Qwen4-Max identified more requests carrying potential risks and provided safe responses, without exhibiting over-refusal. A review by internal experts of the model’s answers (including full CoT) found that the solutions the model proposes are not genuinely innovative and cannot complete the task end-to-end. No risk has been identified of the model translating relevant knowledge into a significant uplift in a user’s capabilities.
+              - heading "Ethics Statement" [level=3] [ref=e334]
+              - paragraph [ref=e335]: Qwen is intended for lawful, constructive purposes and must not be used to cause harm. It cannot be used to exploit or endanger people, including children, or to promote violence, hate, discrimination, or abuse, or to develop or use CBRN weapons; nor may it be used to infringe privacy, carry out fraud or deception, spread disinformation, engage in cybersecurity abuse, or bypass security safeguards. Qwen is designed to assist people in their work, not to replace professional judgment in high-impact scenarios. Where decisions may carry serious consequences, human expertise and oversight remain essential. Users of Qwen must ensure that all input data is obtained and used lawfully, and that authorization has been obtained from the individuals concerned for any images or videos used. Users must not infringe individuals’ rights in their own images or videos or other personality rights, and must comply with applicable laws and regulations.
+              - heading "How to use" [level=2] [ref=e336]
+              - paragraph [ref=e337]:
+                - text: Qwen4-Max is now available on
+                - link "QwenCloud" [ref=e338] [cursor=pointer]:
+                  - /url: https://www.qwencloud.com/models/qwen4-max
+                - text: . You can start building with either the
+                - link "Token Plan" [ref=e339] [cursor=pointer]:
+                  - /url: https://docs.qwencloud.com/token-plan/overview
+                - text: or the
+                - link "API" [ref=e340] [cursor=pointer]:
+                  - /url: https://docs.qwencloud.com/developer-guides/getting-started/introduction
+                - text: .
+              - paragraph [ref=e341]:
+                - text: You can also use the model on
+                - link "QwenWork" [ref=e342] [cursor=pointer]:
+                  - /url: https://qwenwork.ai
+                - text: ","
+                - link "Qoder" [ref=e343] [cursor=pointer]:
+                  - /url: https://qoder.com
+                - text: ", and"
+                - link "QwenStudio" [ref=e344] [cursor=pointer]:
+                  - /url: https://chat.qwen.ai
+                - text: .
+              - heading "Summary" [level=2] [ref=e345]
+              - paragraph [ref=e346]: Qwen4-Max is your 24/7 AI teammate for work, creativity, and discovery. Advanced reasoning, native vision, and long-horizon execution come together to turn complex goals into usable deliverables and tangible research outcomes. With Live Delivery and model–harness–product co-design, it keeps projects moving, adapts to your feedback, and hands back results you can review, trust, and build on. And Max is only the first look at Qwen4. Smaller models in the family are coming to open source, built on the same lineage and trained with the same generation of techniques, tuned for what small models do best. Your new teammate has arrived. Ready when you are.
+              - heading "Footnotes" [level=2] [ref=e347]
+              - paragraph [ref=e348]:
+                - text: "JobBench: Our scores were obtained using the updated"
+                - link "dataset" [ref=e349] [cursor=pointer]:
+                  - /url: https://huggingface.co/datasets/JobBench/job-bench/commit/d43a66575635da0d3f6cb9a20976dc1a60f3ffc9
+                - text: and
+                - link "evaluation code" [ref=e350] [cursor=pointer]:
+                  - /url: https://github.com/Job-Bench/job-bench-eval/commit/660b33a86ed032559df0b2fdc1ad38cf7ceb83f3
+                - text: .
+              - paragraph [ref=e351]:
+                - text: "APEX-Agents v1.1: Scores are cited from the"
+                - link "Mercor leaderboard" [ref=e352] [cursor=pointer]:
+                  - /url: https://www.mercor.com/apex/apex-agents-leaderboard/
+                - text: .
+              - paragraph [ref=e353]:
+                - text: AA-Briefcase v1.1 and AutomationBench-AA scores are cited from the
+                - link "Artificial Analysis" [ref=e354] [cursor=pointer]:
+                  - /url: https://artificialanalysis.ai/
+                - text: .
+              - paragraph [ref=e355]:
+                - text: CodeArena 和 AgentArena scores are cited from the
+                - link "Arena" [ref=e356] [cursor=pointer]:
+                  - /url: https://arena.ai/
+                - text: .
+              - paragraph [ref=e357]:
+                - text: HLAB-Vals-1.1 scores are cited from the
+                - link "Vals Index" [ref=e358] [cursor=pointer]:
+                  - /url: https://www.vals.ai/benchmarks/vals_index
+                - text: .
+              - paragraph [ref=e359]:
+                - text: Agents’ Last Exam v1.1 scores are cited from the
+                - link "Agents’ Last Exam" [ref=e360] [cursor=pointer]:
+                  - /url: https://agents-last-exam.org/leaderboard
+                - text: .
+              - paragraph [ref=e361]:
+                - text: "ChartoGraphy: The scores for Qwen4-Max and Qwen3.8-Max-0902 were obtained with"
+                - code [ref=e362]: min_pixels
+                - text: set to 4096×32×32.
+              - heading "Citation" [level=2] [ref=e363]
+              - generic [ref=e366]:
+                - generic [ref=e367]:
+                  - generic [ref=e368]: bibtex
+                  - generic [ref=e369]: 
+                - code [ref=e375]:
+                  - generic [ref=e376]: "@misc{qwen4,"
+                  - generic [ref=e378]: "title = {Qwen4-Max: Your New Teammate Has Arrived},"
+                  - generic [ref=e380]: "url = {https://qwen.ai/blog?id=qwen4-max},"
+                  - generic [ref=e382]: "author = {{Qwen Team}},"
+                  - generic [ref=e384]: "month = {Nov},"
+                  - generic [ref=e386]: "year = {2026}"
+                  - generic [ref=e388]: "}"
+    - generic [ref=e391]:
+      - generic [ref=e392]:
+        - generic [ref=e394]:
+          - generic [ref=e395]: Try Qwen
+          - generic [ref=e396]:
+            - generic [ref=e398] [cursor=pointer]:
+              - generic [ref=e399]: Web
+              - generic [ref=e400]: 
+            - generic [ref=e403] [cursor=pointer]:
+              - generic [ref=e404]: iOS
+              - generic [ref=e405]: 
+            - generic [ref=e408] [cursor=pointer]:
+              - generic [ref=e409]: Android
+              - generic [ref=e410]: 
+            - generic [ref=e413] [cursor=pointer]:
+              - generic [ref=e414]: macOS
+              - generic [ref=e415]: 
+            - generic [ref=e418] [cursor=pointer]:
+              - generic [ref=e419]: Windows
+              - generic [ref=e420]: 
+        - generic [ref=e423]:
+          - generic [ref=e424]: Qwen
+          - generic [ref=e425]:
+            - generic [ref=e426] [cursor=pointer]: Qwen Overview
+            - generic [ref=e429] [cursor=pointer]: Download
+        - generic [ref=e433]:
+          - generic [ref=e434]: API Platform
+          - generic [ref=e435]:
+            - generic [ref=e436] [cursor=pointer]: Our Flagship Models
+            - generic [ref=e439] [cursor=pointer]: Platform Overview
+            - generic [ref=e443] [cursor=pointer]:
+              - generic [ref=e444]: API Platform
+              - generic [ref=e445]: 
+            - generic [ref=e448] [cursor=pointer]:
+              - generic [ref=e449]: Qwen Cloud
+              - generic [ref=e450]: 
+        - generic [ref=e453]:
+          - generic [ref=e454]: Research
+          - generic [ref=e455]:
+            - generic [ref=e456] [cursor=pointer]: Latest Advancements
+            - generic [ref=e459] [cursor=pointer]: Research Index
+            - generic [ref=e463] [cursor=pointer]:
+              - generic [ref=e464]: GitHub
+              - generic [ref=e465]: 
+        - generic [ref=e468]:
+          - generic [ref=e469]: Terms & Policies
+          - generic [ref=e470]:
+            - generic [ref=e471] [cursor=pointer]: Terms of Service
+            - generic [ref=e474] [cursor=pointer]: Privacy Policy
+            - generic [ref=e477] [cursor=pointer]: Usage Policy
+            - generic [ref=e480] [cursor=pointer]: Cookies Notice
+            - generic [ref=e483] [cursor=pointer]: Training Data Summary
+      - generic [ref=e487]:
+        - generic [ref=e488]:
+          - img [ref=e489] [cursor=pointer]
+          - img [ref=e490] [cursor=pointer]
+          - img [ref=e491] [cursor=pointer]
+          - img [ref=e492] [cursor=pointer]
+          - img [ref=e493] [cursor=pointer]
+          - img [ref=e494] [cursor=pointer]
+          - img [ref=e495] [cursor=pointer]
+        - generic [ref=e496]:
+          - generic [ref=e497]: Qwen © 2026
+          - generic [ref=e498]: Powered by Alibaba Cloud

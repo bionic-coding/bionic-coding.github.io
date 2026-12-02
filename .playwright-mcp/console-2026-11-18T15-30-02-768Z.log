@@ -1,0 +1,129 @@
+[     845ms] Uncaught (in promise) TypeError: Cannot read properties of null (reading 'appendChild')
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:51040)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:61274)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:61379)
+    at n (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52683)
+    at a (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52880)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52939)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52821)
+    at q (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52116)
+    at runtime (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:50486)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:50508)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:61274)
+    at <anonymous> (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:61379)
+    at n (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52683)
+    at a (https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6043.js:1:52880)
+[     890ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     890ms] [LOG] newArticleData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     890ms] [LOG] blogInfoData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     910ms] [LOG] /blog pathname @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6152.js:1
+[     910ms] [LOG] /blog pathname @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/6152.js:1
+[     912ms] [LOG] 0 PageBack__Content width: 124 true @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_layout.js:1
+[     927ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     927ms] [LOG] newArticleData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     927ms] [LOG] blogInfoData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     933ms] [LOG] 0 PageBack__Content width: 124 true @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_layout.js:1
+[     936ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     936ms] [LOG] newArticleData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     936ms] [LOG] blogInfoData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     937ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     937ms] [LOG] newArticleData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     937ms] [LOG] blogInfoData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[     937ms] [LOG] 0 PageBack__Content width: 124 true @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_layout.js:1
+[    1228ms] [LOG] interceptors response: {data: Object, status: 200, statusText: , headers: e, config: Object} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/5967.js:1
+[    1228ms] [LOG] interceptors response: {data: Object, status: 200, statusText: , headers: e, config: Object} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/5967.js:1
+[    1258ms] [LOG] interceptors response: {data: Object, status: 200, statusText: , headers: e, config: Object} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/5967.js:1
+[    1258ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1258ms] [LOG] newArticleData {success: true, request_id: 6c9bf0fd-8170-43cf-bd31-7d772fde4fca, data: Object} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1258ms] [LOG] blogInfoData null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1259ms] [LOG] data111 null @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1259ms] [LOG] newArticleData {success: true, request_id: 6c9bf0fd-8170-43cf-bd31-7d772fde4fca, data: Object} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1259ms] [LOG] blogInfoData {id: 6343e379-cf85-4bc9-b13c-98350d483a75, type: qwen_ai, title: Qwen4-Max: Your New Teammate Has Arrived, content: <!doctype html><html lang=en dir=auto><head><meta …rentNode.appendChild(t))})</script></body></html>, path: qwen4-max} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_blog-index.js:1
+[    1267ms] [LOG] node.children [Object, Object, Object, Object, Object, Object, Object] @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1267ms] [LOG] serialize(node.children) <span class="line"><span class="cl"><span class="nc">@misc</span><span class="p">{</span><span class="nl">qwen4</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">title</span> <span class="p">=</span> <span class="s">{Qwen4-Max: Your New Teammate Has Arrived}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">url</span> <span class="p">=</span> <span class="s">{https://qwen.ai/blog?id=qwen4-max}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">author</span> <span class="p">=</span> <span class="s">{{Qwen Team}}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">month</span> <span class="p">=</span> <span class="s">{Nov}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span> @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1268ms] [LOG] processedChildren [Object, Object, Object, Object, Object, Object, Object] @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1268ms] [LOG] serialize(processedChildren) <span class="line"><span class="cl"><span class="nc">@misc</span><span class="p">{</span><span class="nl">qwen4</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">title</span> <span class="p">=</span> <span class="s">{Qwen4-Max: Your New Teammate Has Arrived}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">url</span> <span class="p">=</span> <span class="s">{https://qwen.ai/blog?id=qwen4-max}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">author</span> <span class="p">=</span> <span class="s">{{Qwen Team}}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">month</span> <span class="p">=</span> <span class="s">{Nov}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span> @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1299ms] [LOG] 256 PageBack__Content width: 124 false @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_layout.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1307ms] [LOG] video data {enlarge: false, playing: false, duration: 0, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1308ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1309ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1310ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1310ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1310ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1310ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1310ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1311ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1318ms] [LOG] 256 PageBack__Content width: 124 false @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/p_layout.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1452ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    1453ms] [WARNING] [AES] 未监测到Aplus SDK @ https://g.alicdn.com/aes/??tracker/3.3.9/index.js,tracker-plugin-pv/3.0.6/index.js,tracker-plugin-event/3.0.0/index.js,tracker-plugin-jserror/3.0.3/index.js,tracker-plugin-api/3.1.3/index.js,tracker-plugin-resourceError/3.0.4/index.js,tracker-plugin-perf/3.1.0/index.js,tracker-plugin-eventTiming/3.0.0/index.js,tracker-plugin-autolog/3.0.13/index.js,tracker-plugin-blank/3.0.1/index.js,tracker-plugin-longtask/3.0.1/index.js:1
+[    1870ms] [ERROR] Failed to find a valid digest in the 'integrity' attribute for resource 'https://qwen.ai/assets/css/stylesheet.310efffca058470270cf97873a2d9dbce2ceb933e18af65cdad6a42547f158b6.css' with computed SHA-256 integrity 'KoE7O/cxGfNYgCDCswkpoUUVjB7AtgbaAgcdgr7+sSU='. The resource has been blocked. @ https://qwen.ai/blog?id=qwen4-max:1
+[    1888ms] [LOG] %c [APLUS] -- APLUS INIT SUCCESS background:#3B82FE; padding: 4px; padding-right: 8px; border-radius: 4px; color: #fff; @ :2
+[    3751ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    3751ms] [LOG] video data {enlarge: false, playing: false, duration: 93500, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    3843ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    3843ms] [LOG] video data {enlarge: false, playing: false, duration: 31616, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4111ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4112ms] [LOG] video data {enlarge: false, playing: false, duration: 20000, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4140ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4140ms] [LOG] video data {enlarge: false, playing: false, duration: 61717, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4219ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4219ms] [LOG] video data {enlarge: false, playing: false, duration: 66048, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4316ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4317ms] [LOG] video data {enlarge: false, playing: false, duration: 39136, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4327ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4328ms] [LOG] video data {enlarge: false, playing: false, duration: 118213, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4336ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4336ms] [LOG] video data {enlarge: false, playing: false, duration: 117280, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4387ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4388ms] [LOG] video data {enlarge: false, playing: false, duration: 119360, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4681ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4682ms] [LOG] video data {enlarge: false, playing: false, duration: 62200, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4734ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4735ms] [LOG] video data {enlarge: false, playing: false, duration: 52667, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4871ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    4871ms] [LOG] video data {enlarge: false, playing: false, duration: 52517, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    5047ms] [LOG] videoWidthAndHeight {width: 400, height: 400} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[    5048ms] [LOG] video data {enlarge: false, playing: false, duration: 84280, curtTime: 0} @ https://g.alicdn.com/qwenweb/qwen-ai-fe/0.0.91/js/9000.js:1
+[   76633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen4-Max/architecture.png#center:1
+[   76633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen4-Max/training-loss.png#center:1
+[   76633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen4-Max/pretraining-evaluation.png#center:1
+[   77426ms] [LOG] Wed Nov 18 2026 08:31:20 GMT-0700 (Mountain Standard Time) @ https://g.alicdn.com/AWSC/et/1.83.41/et_f.js:2
+[  152914ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://fourier.taobao.com/rp?ext=51&data=jm_D473Irra/HUCAYm6/nugFHb0&random=8253837578053317&href=https%3A%2F%2Fqwen.ai%2Fblog%3Fid%3Dqwen4-max&protocol=https:&callback=jsonpCallback:1

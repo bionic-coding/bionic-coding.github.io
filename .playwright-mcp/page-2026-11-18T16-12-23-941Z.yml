@@ -1,0 +1,358 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e3]:
+    - generic "Main":
+      - generic [ref=f14e5]:
+        - link "Perplexity home" [ref=f14e6] [cursor=pointer]:
+          - /url: /hub
+        - navigation "Site navigation" [ref=f14e7]:
+          - list [ref=f14e9]:
+            - listitem [ref=f14e10]:
+              - button "Products" [ref=f14e11] [cursor=pointer]
+            - listitem [ref=f14e15]:
+              - button "Business" [ref=f14e16] [cursor=pointer]
+            - listitem [ref=f14e20]:
+              - link "Customers" [ref=f14e21] [cursor=pointer]:
+                - /url: /hub/customers
+            - listitem [ref=f14e22]:
+              - button "Resources" [ref=f14e23] [cursor=pointer]
+            - listitem [ref=f14e27]:
+              - link "Pricing" [ref=f14e28] [cursor=pointer]:
+                - /url: /hub/pricing
+        - generic [ref=f14e29]:
+          - link "See a demo" [ref=f14e30] [cursor=pointer]:
+            - /url: /contact-sales
+          - link "Try Perplexity" [ref=f14e31] [cursor=pointer]:
+            - /url: https://www.perplexity.ai/
+    - main [ref=f14e32]:
+      - article [ref=f14e33]:
+        - navigation "Breadcrumb" [ref=f14e34]:
+          - link "Blog" [ref=f14e35] [cursor=pointer]:
+            - /url: /hub/blog
+          - generic [aria-hidden] [ref=f14e36]: /
+          - link "Developers" [ref=f14e37] [cursor=pointer]:
+            - /url: /hub/blog/category/developers
+          - generic [aria-hidden] [ref=f14e38]: /
+          - generic [ref=f14e39]: Context API extracts full context from any web page
+        - generic [ref=f14e40]:
+          - generic [ref=f14e41]:
+            - heading "Context API extracts full context from any web page" [level=1] [ref=f14e42]
+            - paragraph [ref=f14e43]: Use Perplexity Context API to give AI agents clean Markdown, links, and relevant passages from cached or live web pages.
+            - time [ref=f14e44]: Nov 17, 2026
+          - figure [ref=f14e45]:
+            - img "Context API artwork with a luminous mineral cross-section and geometric lines." [ref=f14e47]
+        - generic [ref=f14e48]:
+          - complementary "Contents" [ref=f14e49]:
+            - paragraph [ref=f14e50]: Contents
+            - list [ref=f14e51]:
+              - listitem [ref=f14e52]:
+                - button "Introduction" [ref=f14e53] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e54]: "00"
+              - listitem [ref=f14e56]:
+                - button "Context API supports a variety of formats" [ref=f14e57] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e58]: "01"
+              - listitem [ref=f14e60]:
+                - button "Essential for tasks that need the full picture" [ref=f14e61] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e62]: "02"
+              - listitem [ref=f14e64]:
+                - button "Control freshness and handle URLs reliably" [ref=f14e65] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e66]: "03"
+              - listitem [ref=f14e68]:
+                - button "Context API returns usable, complete content" [ref=f14e69] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e70]: "04"
+              - listitem [ref=f14e72]:
+                - button "Pricing" [ref=f14e73] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e74]: "05"
+              - listitem [ref=f14e76]:
+                - button "Getting started" [ref=f14e77] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f14e78]: "06"
+            - generic [ref=f14e80]: 0% read
+          - generic [ref=f14e83]:
+            - paragraph [ref=f14e84]: When someone asks a chatbot a question, an AI agent may need to read several web pages to answer it. Standard search results often return only snippets. Fetching a page directly can return raw HTML, which is full of navigation, cookie banners, and ads. Agents need the page’s context in a format a model can use, while developers need a way to control how fresh that context must be.
+            - paragraph [ref=f14e85]: Today we’re launching the Perplexity Context API, which reads up to 10 URLs and returns clean markdown, HTML, links, and query-based snippets for each page. The information comes from Perplexity's vast web index or a live fetch. Agents can specify the freshness of each request, and validate the source of each result.
+            - heading "Context API supports a variety of formats" [level=2] [ref=f14e86]
+            - paragraph [ref=f14e87]: Agents can initiate a request by providing a list of URLs and specifying the output formats. The API returns a result for each URL in the same order.
+            - paragraph [ref=f14e88]: "Context API supports a variety of response formats:"
+            - list [ref=f14e89]:
+              - listitem [ref=f14e90]:
+                - strong [ref=f14e91]: "Markdown:"
+                - text: The page content as clean Markdown, ready to place in a model’s context.
+              - listitem [ref=f14e92]:
+                - strong [ref=f14e93]: "HTML:"
+                - text: The page's HTML, for applications that run their own parsing.
+              - listitem [ref=f14e94]:
+                - strong [ref=f14e95]: "Links:"
+                - text: The links on the page as absolute URLs, without duplicates and in page order so an agent can decide where to go next.
+              - listitem [ref=f14e96]:
+                - strong [ref=f14e97]: "Snippets:"
+                - text: The passages of the page most relevant to a query provided, within the token limit set by the developer for each page.
+            - paragraph [ref=f14e98]: Context API selects passages from each page that are relevant to the query, rather than generating a summary. As a result, the model receives the page’s original wording, but only the selected passages, so there is less text to process.
+            - paragraph [ref=f14e99]: Every successful result also includes metadata such as the title, description, language, author, and published date, plus the page's Open Graph tags. To build the Markdown, the Context API splits a page into blocks and a model scores each block as main content or boilerplate. Only the content blocks are kept.
+            - figure [ref=f14e100]
+            - heading "Essential for tasks that need the full picture" [level=2] [ref=f14e103]
+            - paragraph [ref=f14e104]: Finding a relevant page isn’t always enough to complete a job. Using Context API, agents can retrieve the content they need from selected URLs to complete complex tasks.
+            - list [ref=f14e105]:
+              - listitem [ref=f14e106]:
+                - strong [ref=f14e107]: "Implementing an API integration:"
+                - text: A search result may identify the right documentation without including the required parameters, authentication instructions, or error cases. Context API can help a coding agent retrieve the documentation and API references to write an integration based on those details.
+              - listitem [ref=f14e108]:
+                - strong [ref=f14e109]: "Comparing current prices:"
+                - text: A listed price may depend on usage limits, billing terms, or eligibility conditions that are missing from a search excerpt. An agent can request a live fetch of selected pricing pages and read those conditions before making a comparison.
+              - listitem [ref=f14e110]:
+                - strong [ref=f14e111]: "Answering policy questions:"
+                - text: A return-policy excerpt may state the standard return window but omit exceptions for particular products or regions. A support agent can retrieve the policy page so its answer accounts for those exceptions.
+              - listitem [ref=f14e112]:
+                - strong [ref=f14e113]: "Researching across multiple sources:"
+                - text: A search excerpt may surface a finding without the methodology, qualifications, or surrounding argument. A research agent can retrieve the selected articles and reports, then compare the evidence rather than relying on excerpts alone.
+            - heading "Control freshness and handle URLs reliably" [level=2] [ref=f14e114]
+            - paragraph [ref=f14e115]:
+              - text: By default, the Context API first checks Perplexity’s web index for a copy of the page fetched within the last two days. If there isn't one, it fetches the page live. Developers can change
+              - code [ref=f14e116]: max_age_seconds
+              - text: to
+              - code [ref=f14e117]: "0"
+              - text: to always read the live pages, for prices, scores, and breaking news. For reference material that rarely changes, they can raise it. Set
+              - code [ref=f14e118]: cache_only
+              - text: to true for workloads that should never trigger a live request.
+            - paragraph [ref=f14e119]: Each result records whether the content came from a stored copy or a live fetch, and when it was fetched.
+            - paragraph [ref=f14e120]: URLs in a request are fetched in parallel, each with its own time budget and its own status. One slow or broken page doesn’t fail the others. The status indicates what happened with each URL, so an agent can retry only the pages that timed out and keep the rest.
+            - heading "Context API returns usable, complete content" [level=2] [ref=f14e121]
+            - paragraph [ref=f14e122]: We tested the Context API against Firecrawl, Exa, Parallel, Keenable and Context.dev on 1,000 URLs sampled from real agent fetch requests. The set covers 715 sites and includes government and academic sources and non-English pages. A separate judge model then scored the outputs without knowing which provider produced each one.
+            - paragraph [ref=f14e123]: "The chart measures performance on three criteria:"
+            - list [ref=f14e124]:
+              - listitem [ref=f14e125]:
+                - strong [ref=f14e126]: "Usable:"
+                - text: The share of URLs that came back with the page's real content, not an error page or an empty result.
+              - listitem [ref=f14e127]:
+                - strong [ref=f14e128]: "Fact recall:"
+                - text: The judge collects the key facts found on a page across all providers, then checks which of them each output contains. A failed fetch scores zero.
+              - listitem [ref=f14e129]:
+                - strong [ref=f14e130]: "Content precision:"
+                - text: The share of returned text that is page content, not cookie notices, navigation, or ads, averaged over all URLs. A failed fetch scores zero.
+            - paragraph [ref=f14e131]: In this evaluation the Context API returned usable content for 92.3% of URLs, recovered 87.9% of the key facts, and scored 80.3% precision on content precision.
+            - figure [ref=f14e132]
+            - heading "Pricing" [level=2] [ref=f14e135]
+            - paragraph [ref=f14e136]: Context API costs $1 per 1,000 URLs fetched. Developers pay for each URL that returns ok. URLs that fail aren’t billed.
+            - heading "Getting started" [level=2] [ref=f14e137]
+            - figure "bash Copy code" [ref=f14e139]:
+              - generic [ref=f14e141]:
+                - generic [ref=f14e142]: bash
+                - button "Copy code" [ref=f14e143] [cursor=pointer]
+              - code [ref=f14e151]: "curl --request POST https://api.perplexity.ai/v1/context \\ --header \"Authorization: Bearer $PERPLEXITY_API_KEY\" \\ --header \"Content-Type: application/json\" \\ --data '{ \"urls\": [\"https://info.cern.ch/hypertext/WWW/TheProject.html\"], \"formats\": [\"markdown\"] }'"
+            - paragraph [ref=f14e152]: Each result comes back with the page's Markdown, the passages that match the query, the page metadata, and a status. Check the status of each result before using its content.
+            - paragraph [ref=f14e153]:
+              - text: Read the
+              - link "Context API docs" [ref=f14e154] [cursor=pointer]:
+                - /url: https://docs.perplexity.ai/docs/context/quickstart
+              - text: or see the
+              - link "API reference" [ref=f14e155] [cursor=pointer]:
+                - /url: https://docs.perplexity.ai/api-reference/context-post
+              - text: .
+          - button "Share this post" [ref=f14e158] [cursor=pointer]
+        - region "More like this" [ref=f14e162]:
+          - heading "More like this" [level=2] [ref=f14e163]
+          - list [ref=f14e164]:
+            - listitem [ref=f14e165]:
+              - 'link "Orchestrator: One API for reliable inference DevelopersNov 17, 2026" [ref=f14e166] [cursor=pointer]':
+                - /url: /hub/blog/orchestrator-one-api-for-reliable-inference
+                - generic [ref=f14e167]: "Orchestrator: One API for reliable inference"
+                - generic [ref=f14e168]:
+                  - text: Developers
+                  - generic [aria-hidden] [ref=f14e169]: ·
+                  - text: Nov 17, 2026
+            - listitem [ref=f14e170]:
+              - link "Introducing Perplexity’s Monitor API DevelopersNov 16, 2026" [ref=f14e171] [cursor=pointer]:
+                - /url: /hub/blog/introducing-perplexitys-monitor-api
+                - generic [ref=f14e172]: Introducing Perplexity’s Monitor API
+                - generic [ref=f14e173]:
+                  - text: Developers
+                  - generic [aria-hidden] [ref=f14e174]: ·
+                  - text: Nov 16, 2026
+    - contentinfo [ref=f14e176]:
+      - generic [ref=f14e178]:
+        - link "Perplexity home" [ref=f14e179] [cursor=pointer]:
+          - /url: https://perplexity.ai
+        - navigation "Footer" [ref=f14e180]:
+          - generic [ref=f14e181]:
+            - heading "Products" [level=3] [ref=f14e182]
+            - list [ref=f14e185]:
+              - listitem [ref=f14e186]:
+                - link "Search" [ref=f14e187] [cursor=pointer]:
+                  - /url: https://perplexity.ai/hub/products/search
+              - listitem [ref=f14e189]:
+                - link "Computer" [ref=f14e190] [cursor=pointer]:
+                  - /url: https://perplexity.ai/products/computer
+              - listitem [ref=f14e192]:
+                - link "Teammates" [ref=f14e193] [cursor=pointer]:
+                  - /url: /hub/products/teammates
+              - listitem [ref=f14e195]:
+                - link "Comet" [ref=f14e196] [cursor=pointer]:
+                  - /url: https://perplexity.ai/comet
+              - listitem [ref=f14e198]:
+                - link "API" [ref=f14e199] [cursor=pointer]:
+                  - /url: https://perplexity.ai/api-platform
+              - listitem [ref=f14e201]:
+                - link "Deep Research" [ref=f14e202] [cursor=pointer]:
+                  - /url: https://perplexity.ai/hub/products/deep-research
+          - generic [ref=f14e204]:
+            - heading "Solutions" [level=3] [ref=f14e205]
+            - generic [ref=f14e206]:
+              - generic [ref=f14e207]:
+                - heading "By Size" [level=4] [ref=f14e208]
+                - list [ref=f14e209]:
+                  - listitem [ref=f14e210]:
+                    - link "Enterprise" [ref=f14e211] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise
+              - generic [ref=f14e213]:
+                - heading "By Industry" [level=4] [ref=f14e214]
+                - list [ref=f14e215]:
+                  - listitem [ref=f14e216]:
+                    - link "Finance" [ref=f14e217] [cursor=pointer]:
+                      - /url: /hub/solutions/finance
+                  - listitem [ref=f14e219]:
+                    - link "Legal" [ref=f14e220] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/legal
+                  - listitem [ref=f14e222]:
+                    - link "Consulting" [ref=f14e223] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/consulting
+                  - listitem [ref=f14e225]:
+                    - link "Healthcare" [ref=f14e226] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/health
+                  - listitem [ref=f14e228]:
+                    - link "Tech" [ref=f14e229] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/tech
+                  - listitem [ref=f14e231]:
+                    - link "Government" [ref=f14e232] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/government
+                  - listitem [ref=f14e234]:
+                    - link "Education" [ref=f14e235] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/education
+                  - listitem [ref=f14e237]:
+                    - link "E-commerce" [ref=f14e238] [cursor=pointer]:
+                      - /url: /hub/solutions/ecommerce
+                  - listitem [ref=f14e240]:
+                    - link "Advertising" [ref=f14e241] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/advertising
+              - generic [ref=f14e243]:
+                - heading "By Team" [level=4] [ref=f14e244]
+                - list [ref=f14e245]:
+                  - listitem [ref=f14e246]:
+                    - link "Marketing" [ref=f14e247] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/marketing
+                  - listitem [ref=f14e249]:
+                    - link "Sales" [ref=f14e250] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/sales
+                  - listitem [ref=f14e252]:
+                    - link "Product" [ref=f14e253] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/product
+                  - listitem [ref=f14e255]:
+                    - link "IT" [ref=f14e256] [cursor=pointer]:
+                      - /url: https://perplexity.ai/enterprise/use-cases/information-technology
+          - generic [ref=f14e258]:
+            - heading "Pricing" [level=3] [ref=f14e259]
+            - list [ref=f14e262]:
+              - listitem [ref=f14e263]:
+                - link "Pro" [ref=f14e264] [cursor=pointer]:
+                  - /url: https://perplexity.ai/pro
+              - listitem [ref=f14e266]:
+                - link "Max" [ref=f14e267] [cursor=pointer]:
+                  - /url: https://perplexity.ai/max
+              - listitem [ref=f14e269]:
+                - link "Enterprise" [ref=f14e270] [cursor=pointer]:
+                  - /url: https://perplexity.ai/enterprise/pricing
+              - listitem [ref=f14e272]:
+                - link "API" [ref=f14e273] [cursor=pointer]:
+                  - /url: https://docs.perplexity.ai/docs/getting-started/pricing
+          - generic [ref=f14e275]:
+            - heading "Resources" [level=3] [ref=f14e276]
+            - list [ref=f14e279]:
+              - listitem [ref=f14e280]:
+                - link "Blog" [ref=f14e281] [cursor=pointer]:
+                  - /url: /hub/blog
+              - listitem [ref=f14e283]:
+                - link "Resource Hub" [ref=f14e284] [cursor=pointer]:
+                  - /url: /hub/resources
+              - listitem [ref=f14e286]:
+                - link "Guides" [ref=f14e287] [cursor=pointer]:
+                  - /url: /hub/guides
+              - listitem [ref=f14e289]:
+                - link "Customers" [ref=f14e290] [cursor=pointer]:
+                  - /url: /hub/customers
+              - listitem [ref=f14e292]:
+                - link "Academy" [ref=f14e293] [cursor=pointer]:
+                  - /url: /hub/academy
+              - listitem [ref=f14e295]:
+                - link "Workshops" [ref=f14e296] [cursor=pointer]:
+                  - /url: /hub/workshops
+              - listitem [ref=f14e298]:
+                - link "API docs" [ref=f14e299] [cursor=pointer]:
+                  - /url: https://docs.perplexity.ai/docs/getting-started/overview
+              - listitem [ref=f14e301]:
+                - link "Help center" [ref=f14e302] [cursor=pointer]:
+                  - /url: https://www.perplexity.ai/help-center/en
+              - listitem [ref=f14e304]:
+                - link "Research blog" [ref=f14e305] [cursor=pointer]:
+                  - /url: https://research.perplexity.ai/
+              - listitem [ref=f14e307]:
+                - link "Security" [ref=f14e308] [cursor=pointer]:
+                  - /url: https://perplexity.ai/hub/security
+              - listitem [ref=f14e310]:
+                - link "Trust center" [ref=f14e311] [cursor=pointer]:
+                  - /url: https://trust.perplexity.ai/
+          - generic [ref=f14e313]:
+            - heading "Company" [level=3] [ref=f14e314]
+            - list [ref=f14e317]:
+              - listitem [ref=f14e318]:
+                - link "Careers" [ref=f14e319] [cursor=pointer]:
+                  - /url: https://perplexity.ai/hub/careers
+              - listitem [ref=f14e321]:
+                - link "Brand Guidelines" [ref=f14e322] [cursor=pointer]:
+                  - /url: /hub/brand
+              - listitem [ref=f14e324]:
+                - link "Supply Store" [ref=f14e325] [cursor=pointer]:
+                  - /url: https://perplexity.supply/
+              - listitem [ref=f14e327]:
+                - link "Privacy Policy" [ref=f14e328] [cursor=pointer]:
+                  - /url: /hub/legal/privacy-notice
+              - listitem [ref=f14e330]:
+                - link "Terms & Conditions" [ref=f14e331] [cursor=pointer]:
+                  - /url: /hub/legal/terms-of-service
+        - generic [ref=f14e333]:
+          - list [ref=f14e334]:
+            - listitem [ref=f14e335]:
+              - link "X (Twitter)" [ref=f14e336] [cursor=pointer]:
+                - /url: https://x.com/perplexity_ai
+            - listitem [ref=f14e339]:
+              - link "Discord" [ref=f14e340] [cursor=pointer]:
+                - /url: https://discord.gg/perplexity-ai
+            - listitem [ref=f14e343]:
+              - link "Instagram" [ref=f14e344] [cursor=pointer]:
+                - /url: https://instagram.com/perplexity
+            - listitem [ref=f14e347]:
+              - link "Threads" [ref=f14e348] [cursor=pointer]:
+                - /url: https://threads.net/@perplexity
+            - listitem [ref=f14e351]:
+              - link "LinkedIn" [ref=f14e352] [cursor=pointer]:
+                - /url: https://linkedin.com/company/perplexity-ai/
+            - listitem [ref=f14e355]:
+              - link "YouTube" [ref=f14e356] [cursor=pointer]:
+                - /url: https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg
+          - generic [ref=f14e359]:
+            - link "Download on the App Store" [ref=f14e360] [cursor=pointer]:
+              - /url: https://pplx.ai/tm5vnAY
+            - link "Get it on Google Play" [ref=f14e361] [cursor=pointer]:
+              - /url: https://pplx.ai/PQ1sogC
+          - paragraph [ref=f14e362]: Perplexity ©2026
+  - dialog "Cookie Policy" [ref=f14e366]:
+    - generic [ref=f14e367]:
+      - generic [ref=f14e368]:
+        - heading "Cookie Policy" [level=2] [ref=f14e369]
+        - paragraph [ref=f14e370]: We and our partners use cookies, pixels, SDKs, APIs, and server-to-server integrations. Perplexity does not use these technologies to sell third party ads on our services. Perplexity uses them to measure our ad performance on third party partner websites and to improve our services. If you continue using Perplexity, without adjusting your settings, you are consenting to these technologies.
+      - generic [ref=f14e371]:
+        - generic [ref=f14e372]:
+          - generic [ref=f14e373]: Cookie Policy
+          - button "Close" [ref=f14e377] [cursor=pointer]
+        - generic [ref=f14e384]:
+          - text: We and our partners use cookies, pixels, SDKs, APIs, and server-to-server integrations. Perplexity does not use these…
+          - button "Read more" [ref=f14e385] [cursor=pointer]
+      - generic [ref=f14e386]:
+        - button "Got it" [ref=f14e387] [cursor=pointer]
+        - button "Decline optional" [ref=f14e390] [cursor=pointer]

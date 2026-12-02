@@ -4,6 +4,7 @@ _One row per ingested research source. Newest first._
 
 | slug | title | source_url | captured_at | last_source_check | last_update | static | raw_path | wiki_path |
 |------|-------|------------|-------------|-------------------|-------------|--------|----------|-----------|
+| gemini-4-neon | Introducing Gemini 4 Neon | https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ | 2026-11-18 | 2026-11-18 | — | true | research/raw/2026-11-18/gemini-4-neon/ | research/sources/gemini-4-neon.md |
 | perplexity-context-api | Context API extracts full context from any web page | https://www.perplexity.ai/hub/blog/context-api-extracts-full-context-from-any-web-page | 2026-11-18 | 2026-11-18 | — | true | research/raw/2026-11-18/perplexity-context-api/ | research/sources/perplexity-context-api.md |
 | qwen4-max-qwencloud-model-page | Qwen4-Max - QwenCloud | https://www.qwencloud.com/models/qwen4-max | 2026-11-18 | 2026-11-18 | — | false | research/raw/2026-11-18/qwen4-max-qwencloud-model-page/ | research/sources/qwen4-max-qwencloud-model-page.md |
 | qwen4-max | Qwen4-Max: Your New Teammate Has Arrived | https://qwen.ai/blog?id=qwen4-max | 2026-11-18 | 2026-11-18 | — | true | research/raw/2026-11-18/qwen4-max/ | research/sources/qwen4-max.md |

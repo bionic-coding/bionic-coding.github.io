@@ -29,11 +29,25 @@ GitHub accepts ECDSA P-384, the classical signing curve in CNSA 1.0. It does not
 pbcopy < ~/.ssh/id_ecdsa_p384.pub
 ```
 
-In GitHub, open **Settings → SSH and GPG keys → New SSH key**, select **Authentication Key**, and paste. Test with the command below. Look for `kex: algorithm: mlkem768x25519-sha256` and a greeting naming your GitHub account.
+In GitHub, open **Settings → SSH and GPG keys → New SSH key**, select **Authentication Key**, and paste.
+
+### Configure SSH to use the new key
+
+Open `~/.ssh/config` in your editor, creating the file if needed. Update your existing `Host github.com` section with these settings, or add the block before any `Host *` defaults.
+
+```sshconfig
+Host github.com
+    IgnoreUnknown UseKeychain
+    AddKeysToAgent yes
+    UseKeychain yes
+    IdentityFile ~/.ssh/id_ecdsa_p384
+    IdentitiesOnly yes
+```
 
 ```sh
-ssh -vT -o ControlPath=none -o KexAlgorithms=mlkem768x25519-sha256 \
-  -o IdentitiesOnly=yes -i ~/.ssh/id_ecdsa_p384 git@github.com
+# Test the configured key on a fresh connection.
+ssh -vT -o ControlPath=none -o KexAlgorithms=mlkem768x25519-sha256 git@github.com
+# Look for “Server accepts key” with id_ecdsa_p384 and a greeting naming your GitHub account.
 ```
 
 ### GitHub and SHA-256

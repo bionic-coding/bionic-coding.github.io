@@ -29,7 +29,7 @@ GitHub accepts ECDSA P-384, the classical signing curve in CNSA 1.0. It does not
 pbcopy < ~/.ssh/id_ecdsa_p384.pub
 ```
 
-In GitHub, open **Settings → SSH and GPG keys → New SSH key**, select **Authentication Key**, and paste.
+Open [GitHub’s SSH and GPG keys page](https://github.com/settings/keys), click **New SSH key**, select **Authentication Key**, and paste your public key.
 
 ### Configure SSH to use the new key
 

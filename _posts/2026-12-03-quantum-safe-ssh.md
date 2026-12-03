@@ -14,7 +14,7 @@ You may need two SSH keys during the move to post-quantum security. Some service
 With OpenSSH 10.6 or newer, generate a hybrid ML-DSA-44/Ed25519 login key and give it a passphrase. Register the `.pub` file with a service that accepts this key type. Then connect with ML-KEM-768, substituting your username and host. [OpenSSH release notes](https://www.openssh.org/txt/release-10.6)
 
 ```sh
-ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa44_ed25519
+ssh-keygen -t mldsa44-ed25519 -C "you@example.com" -f ~/.ssh/id_mldsa44_ed25519
 ssh -o KexAlgorithms=mlkem768x25519-sha256 -o IdentitiesOnly=yes \
   -i ~/.ssh/id_mldsa44_ed25519 user@host
 ```
@@ -24,7 +24,7 @@ ssh -o KexAlgorithms=mlkem768x25519-sha256 -o IdentitiesOnly=yes \
 GitHub accepts ECDSA P-384, the classical signing curve in CNSA 1.0. It does not accept the hybrid login key above. On macOS, create the fallback key, save its passphrase in Keychain, and copy its public key. [GitHub SSH guidance](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/)
 
 ```sh
-/usr/bin/ssh-keygen -t ecdsa -b 384 -f ~/.ssh/id_ecdsa_p384
+/usr/bin/ssh-keygen -t ecdsa -b 384 -C "you@example.com" -f ~/.ssh/id_ecdsa_p384
 /usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ecdsa_p384
 pbcopy < ~/.ssh/id_ecdsa_p384.pub
 ```

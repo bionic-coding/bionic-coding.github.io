@@ -1,8 +1,8 @@
 # docs/bionic-coding
 
-_Last updated: 2026-11-18_
+_Last updated: 2026-12-03_
 
-## Research (96 sources, 12 synthesis pages)
+## Research (100 sources, 13 synthesis pages)
 
 See [[research/index]].
 

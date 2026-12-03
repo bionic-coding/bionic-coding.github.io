@@ -1,8 +1,13 @@
 # Research index
 
-_Last updated: 2026-11-18_
+_Last updated: 2026-12-03_
 
-## Sources (96)
+## Sources (100)
+
+- [[research/sources/unifi-gateway-post-quantum-key-exchange-audit]] — Research report (Dec 3, secondary): no UniFi gateway feature offers a verifiable PQ or hybrid key exchange; the per-peer WireGuard pre-shared key is the only in-product mitigation; package versions rest on one community post; twelve owner-run checks listed. — `2026-12-03` — #post-quantum #unifi #wireguard #vpn
+- [[research/sources/nsa-immediate-actions-push-toward-post-quantum]] — NSA cybersecurity advisory PP-26-4956 (December 2026): six ordered actions from crypto inventory to live detection of weak cryptography; hybrid TLS per RFC 10024; CNSA 2.0 and CNSA 1.0 algorithm tables. — `2026-12-03` — #post-quantum #nsa #cnsa-2-0 #tls
+- [[research/sources/post-quantum-crypto-final-developer-guide]] — User-supplied guide (Dec 3, no byline), the longer revision: 14 sections mapping the NSA's six actions to TLS, SSH, cloud, private PKI, and signing; 19 references; examples not executed against live deployments. — `2026-12-03` — #post-quantum #developer-guide #tls #ssh
+- [[research/sources/post-quantum-crypto-practical-guide-for-developers]] — User-supplied original draft by Mark Madsen (Dec 3): minimum versions (OpenSSL 3.5, OpenSSH 9.9), hybrid `X25519MLKEM768` config, approved-algorithm table, and the gaps before public PQ authentication. — `2026-12-03` — #post-quantum #developer-guide #tls #ssh
 
 - [[research/sources/gemini-4-neon]] — Gemini 4 Neon launch (Nov 18): $3/$15, 1M context flat, four thinking levels; Google's 19-row table vs Opus 5.5 and GPT-6.2 Sol (Neon leads 16); cost-per-task chart puts Sol at AA 57 for ~$1/task vs Neon 60 at ~$3.70. — `2026-11-18` — #google #gemini-4 #pricing #benchmarks
 - [[research/sources/perplexity-context-api]] — Perplexity Context API (Nov 17): up to 10 URLs per call, returns Markdown, HTML, links, query snippets; cache-or-live with `max_age_seconds`; $1 per 1,000 successful URLs; vendor eval 92.3% usable (competitor scores uncaptured). — `2026-11-18` — #perplexity #web-extraction #agents
@@ -139,7 +144,9 @@ _Last updated: 2026-11-18_
 - [[research/sources/claude-opus-4-8]] — Anthropic's Claude Opus 4.8 announcement: ship date, $5/$25 pricing, effort control, dynamic workflows, Mythos class — `2026-07-12` — #anthropic #claude #opus #model-release
 - [[research/sources/bionic-coding-manifesto]] — Founding manifesto: durable intent, disposable code; the eleven Steady-State factors + the Crossing — `2026-07-07` — #bionic-coding #methodology #invariants
 
-## Concepts (7)
+## Concepts (8)
+
+- [[research/concepts/post-quantum-cryptography-migration]] — Stub: the NSA advisory's six actions and CNSA parameters, what the two developer guides recommend now (hybrid ML-KEM-768 key exchange), the UniFi gateway audit, and where the sources differ — sources: 4 — `last_reviewed: 2026-12-03`
 
 - [[research/concepts/composable-machine-native-ai]] — TypeSafe's manifesto, Jev launch, and docs introduction: Choice, Score, Noul, evaluation caveats, and the distinction between typed interfaces and semantic reliability — sources: 3 — `last_reviewed: 2026-09-17`
 

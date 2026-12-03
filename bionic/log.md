@@ -2,6 +2,30 @@
 
 _Append-only. Newest first._
 
+## [2026-12-03] ingest | unifi-gateway-post-quantum-key-exchange-audit
+
+UniFi gateway post-quantum key-exchange audit, a research report pasted by the user (2026-12-03); secondary source, body verbatim.
+Raw: research/raw/2026-12-03/unifi-gateway-post-quantum-key-exchange-audit/
+Synthesis: research/concepts/post-quantum-cryptography-migration.
+
+## [2026-12-03] ingest | nsa-immediate-actions-push-toward-post-quantum
+
+NSA advisory Immediate Actions to Push Toward Post-Quantum (PP-26-4956, December 2026), user-supplied 7-page PDF; no publisher URL or day-level date.
+Raw: research/raw/2026-12-03/nsa-immediate-actions-push-toward-post-quantum/
+Synthesis: research/concepts/post-quantum-cryptography-migration (new page).
+
+## [2026-12-03] ingest | post-quantum-crypto-final-developer-guide
+
+Post-Quantum Crypto: A Practical Guide for Developers (Final Developer Guide), user-supplied revision (2026-12-03); body verbatim.
+Raw: research/raw/2026-12-03/post-quantum-crypto-final-developer-guide/
+Synthesis: research/concepts/post-quantum-cryptography-migration (new page).
+
+## [2026-12-03] ingest | post-quantum-crypto-practical-guide-for-developers
+
+Post-Quantum Crypto: A Practical Guide for Developers, user-supplied original draft by Mark Madsen (2026-12-03); body verbatim.
+Raw: research/raw/2026-12-03/post-quantum-crypto-practical-guide-for-developers/
+Synthesis: research/concepts/post-quantum-cryptography-migration (new page).
+
 ## [2026-11-18] ingest | gemini-4-neon
 
 Gemini 4 Neon launch post (2026-11-18); benchmark table, cost-per-task chart, and family figure transcribed; model card and cyber charts uncaptured.

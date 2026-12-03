@@ -24,6 +24,21 @@ layout: default
   </section>
   {%- endif -%}
 
+  <section class="home-block" id="quantum-safe">
+    <h2 class="block-head">Quantum Safe</h2>
+    {%- assign guide = site.posts | where: 'url', '/quantum-safe/' -%}
+    {%- assign installments = site.tags['quantum-safe'] | where_exp: 'post', 'post.series_part' | sort: 'series_part' -%}
+    {%- assign series = guide | concat: installments -%}
+    <ul class="home-list">
+      {%- for post in series -%}
+      <li>
+        <a href="{{ post.url | relative_url }}">{% if post.url == '/quantum-safe/' %}Quantum Safe series guide{% else %}{{ post.title | remove_first: 'Quantum Safe · ' }}{% endif %}</a>
+        <span class="item-summary">{{ post.description }}</span>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
   <section class="home-block">
     <h2 class="block-head">Latest articles</h2>
     {%- if site.posts.size > 0 -%}

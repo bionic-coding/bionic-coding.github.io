@@ -1,36 +1,28 @@
 ---
 layout: post
-title: "Quantum Safe · Enable hybrid TLS on a Phoenix endpoint"
-description: "Check the Erlang runtime inside the release that serves HTTPS."
+title: "Quantum Safe · TLS in Elixir and Phoenix"
+description: "Phoenix uses the deployed Erlang/OTP TLS stack when the application terminates HTTPS."
 tags: [quantum-safe]
 series_part: 3
 permalink: /quantum-safe/elixir/
 ---
 
-Find the service that holds the certificate and private key. If Phoenix receives plain HTTP from a load balancer, configure public TLS there. If Phoenix accepts HTTPS directly through Bandit or Cowboy, the relevant implementation is Erlang/OTP’s `:ssl`.
+In a Phoenix release, the component that accepts HTTPS negotiates the encryption keys and presents the certificate. When Bandit or Cowboy accepts TLS directly, Erlang/OTP’s `:ssl` handles the handshake. When a load balancer forwards plain HTTP, the public TLS settings live on the load balancer.
 
-In an IEx console attached to the staging release, check the running image:
+## Groups available in the release
+
+Run these expressions in an IEx console attached to staging. They show the OTP release, linked crypto library, and the supported and default TLS groups.
 
 ```elixir
 System.otp_release()
 :crypto.info_lib()
+:ssl.groups()
 :ssl.groups(:default)
 ```
 
-OTP 29 prefers `:x25519mlkem768` by default when the crypto backend supports it. Upgrade the release image to a supported patched OTP with ML-KEM support in its linked crypto library. Rebuild and deploy it. An upgrade to Elixir alone can leave you on the same OTP. [OTP 29 release notes](https://www.erlang.org/patches/OTP-29.0)
+Look for the runtime’s documented identifier for P-384 with ML-KEM-1024. OTP’s `:x25519mlkem768` uses a different parameter set. If the target is missing, verify whether the listener can use `:secp384r1` for interim key agreement and meet the other profile requirements. An Elixir upgrade can leave the OTP release and crypto backend unchanged. [Erlang SSL reference](https://www.erlang.org/doc/apps/ssl/ssl.html) · [OTP 29 release notes](https://www.erlang.org/patches/OTP-29.0)
 
-If your Phoenix endpoint already pins TLS groups, check the HTTPS configuration in `runtime.exs`. For a Bandit endpoint, merge the following into its existing HTTPS options, preserving its certificates, port and other transport options. For Cowboy or a direct Erlang listener, apply the same `supported_groups` value in the options passed to `:ssl`.
-
-```elixir
-thousand_island_options: [
-  transport_options: [
-    supported_groups: [:x25519mlkem768, :x25519, :secp256r1]
-  ]
-]
-```
-
-Restart staging and probe the Phoenix HTTPS port directly. If a proxy runs in front of Phoenix, a test of the public hostname measures the proxy. [Bandit HTTPS options](https://hexdocs.pm/bandit/Bandit.html) · [Erlang SSL reference](https://www.erlang.org/doc/apps/ssl/ssl.html)
-
+For Bandit using Thousand Island, check `supported_groups` in the TLS transport options configured for the HTTPS listener. For Cowboy, check the options passed to `:ssl`. Preserve certificates and client-authentication settings. Restart the staging release and test its actual HTTPS port. If the runtime cannot serve either profile, terminate TLS on a verified endpoint and assess the onward hop separately. [Bandit HTTPS options](https://hexdocs.pm/bandit/Bandit.html)
 
 {% include quantum-safe-tls-check.md %}
 

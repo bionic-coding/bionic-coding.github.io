@@ -1,27 +1,31 @@
 ---
 layout: post
-title: "Secure SSH and GitHub Access"
-description: "Create a post-quantum SSH login key and a P-384 fallback for GitHub. Use ML-KEM-768 for the connection."
+title: "SSH and GitHub authentication"
+description: "SSH key exchange, server identity, GitHub login keys and repository permissions are separate parts of a Git connection."
 tags: [quantum-safe]
 series_part: 1
 permalink: /quantum-safe/ssh/
 ---
 
-You may need two SSH keys during the move to post-quantum security. Some services already accept a post-quantum login key. Others, including GitHub, still need a classical key even though they can protect the connection with post-quantum key exchange. Follow the NSA’s CNSA 2.0 guidance wherever your tools and the service support it. The hybrid OpenSSH key below is an interim option. For services that still require a classical login key, use P-384 from CNSA 1.0. [NSA guidance](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+SSH establishes a session key, authenticates the server with a host key, and can authenticate your account with a login key. The session cipher encrypts repository traffic. GitHub then applies repository permissions to decide whether that account may fetch or push. A signature on a commit or release tag is another use of a key and has its own verification settings.
 
-## Create your post-quantum SSH key
+## Inspect the connection
 
-With OpenSSH 10.6 or newer, generate a hybrid ML-DSA-44/Ed25519 login key and give it a passphrase. Register the `.pub` file with a service that accepts this key type. Then connect with ML-KEM-768, substituting your username and host. [OpenSSH release notes](https://www.openssh.org/txt/release-10.6)
+Run `git remote get-url origin` inside the checkout. An HTTPS remote uses TLS. For an SSH remote that uses command-line OpenSSH, make a read-only request on a fresh connection. Preserve any identity or wrapper options your checkout normally requires.
 
 ```sh
-ssh-keygen -t mldsa44-ed25519 -C "you@example.com" -f ~/.ssh/id_mldsa44_ed25519
-ssh -o KexAlgorithms=mlkem768x25519-sha256 -o IdentitiesOnly=yes \
-  -i ~/.ssh/id_mldsa44_ed25519 user@host
+GIT_SSH_COMMAND='ssh -v -o ControlPath=none' git ls-remote origin HEAD
 ```
 
-## Use a P-384 fallback for GitHub
+Read the key exchange, host key, cipher and accepted login key separately. Verify a new host fingerprint against GitHub’s published list. A CI runner may use a different SSH client. [GitHub host fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
 
-GitHub accepts ECDSA P-384, the classical signing curve in CNSA 1.0. It does not accept the hybrid login key above. On macOS, create the fallback key, save its passphrase in Keychain, and copy its public key. [GitHub SSH guidance](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/)
+The series target is ML-KEM-1024 for key establishment and ML-DSA-87 for signing. OpenSSH’s `mlkem768x25519-sha256` exchange and its ML-DSA-44/Ed25519 login key are outside this policy. For a classical interim route, verify P-384 key agreement, an allowed host and user signature, AES-256 and the integrity settings required by the applicable profile. A P-384 login key addresses only the user signature. If neither profile is supported for the route, use a verified alternative for covered repositories. [OpenSSH PQ guide](https://www.openssh.org/pq.html) · [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
+
+## P-384 login keys for GitHub
+
+GitHub accepts ECDSA P-384 for account authentication. Keep a working login until the replacement is tested. Choose a new filename if the example path is already in use. [GitHub SSH changes](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/)
+
+On macOS, create the fallback key, save its passphrase in Keychain, and copy its public key. [GitHub SSH guidance](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/)
 
 ```sh
 /usr/bin/ssh-keygen -t ecdsa -b 384 -C "you@example.com" -f ~/.ssh/id_ecdsa_p384
@@ -46,14 +50,13 @@ Host github.com
 
 ```sh
 # Test the configured key on a fresh connection.
-ssh -vT -o ControlPath=none -o KexAlgorithms=mlkem768x25519-sha256 git@github.com
+ssh -vT -o ControlPath=none git@github.com
 # Look for “Server accepts key” with id_ecdsa_p384 and a greeting naming your GitHub account.
 ```
 
-### GitHub and SHA-256
 
-When you create a GitHub repository, you can now try SHA-256 in public preview. SSH protects the connection when you push or fetch. SHA-256 gives Git a stronger way to identify commits and file contents. Before choosing it, check that your team uses Git 2.30 or later, that your Git tools support SHA-256 repositories, and that scripts reading commit IDs from webhooks or the API accept both 40- and 64-character IDs. [GitHub’s compatibility notes](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/#compatibility-considerations)
+### Git object IDs and signatures
 
-**Where does ML-DSA-87 fit?** You can already sign and verify with ML-DSA-87 in OpenSSL 3.5+ and AWS KMS. As of December 3, 2026, OpenSSH 10.6 offers only `ssh-mldsa44-ed25519` for post-quantum logins, and GitHub accepts no ML-DSA login keys. The SSH key type to watch is `ssh-mldsa87-p384`. It’s an IETF draft that pairs ML-DSA-87, the CNSA 2.0 signing target, with ECDSA P-384, the classical algorithm your GitHub key uses today. [OpenSSL signatures](https://docs.openssl.org/3.5/man7/EVP_SIGNATURE-ML-DSA/) · [AWS KMS signing](https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html) · [IETF SSH draft](https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/01/)
+Git’s SHA-256 repository format changes how Git identifies objects. Object IDs do not identify an authorized signer. Check commit or tag signatures against the project’s trusted keys and test that a read-only account cannot push. Before adopting the repository format, check CI tools and integrations for assumptions about 40-character object IDs. [GitHub compatibility notes](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/#compatibility-considerations)
 
 {% assign guide = site.posts | where: 'url', '/quantum-safe/' | first %}{% if guide %}[Quantum Safe series guide]({{ guide.url | relative_url }}){% endif %}

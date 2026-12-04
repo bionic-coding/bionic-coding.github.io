@@ -1,28 +1,24 @@
 ---
 layout: post
-title: "Should you turn off your Dream Machine VPN?"
-description: "Decide whether to keep remote access to your home network and what to look for before calling the tunnel quantum-safe."
+title: "Quantum Safe · VPN access on the UniFi Dream Machine"
+description: "UniFi remote access depends on the tunnel protocol, the gateway and client, and the routes available to each peer."
 tags: [quantum-safe]
 series_part: 7
 permalink: /quantum-safe/unifi/
 ---
 
-## Harvest now, decrypt later
+A remote-access VPN authenticates a peer and encrypts traffic between the client and the tunnel endpoint. UniFi firewall and routing rules determine which home systems the peer can reach. If the tunnel ends at the gateway, connections from there to a home server have their own protection.
 
-Suppose you send sensitive or personal data home over a VPN today. Someone could record the encrypted transfer and keep it for years. If its privacy depends entirely on classical key exchange, a future quantum computer powerful enough to break that exchange could expose the records. A later upgrade protects new transfers. [WireGuard’s explanation](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)
+## Teleport and WireGuard
 
-Ubiquiti says Teleport uses WireGuard. Standard WireGuard uses Curve25519 and can mix in a pre-shared key. As of December 3, 2026, I found no Ubiquiti documentation saying whether Teleport supplies that extra key or offers a hybrid key exchange on the original Dream Machine (UDM). [Teleport guide](https://help.ui.com/hc/en-us/articles/5246403561495-UniFi-Gateway-Teleport-VPN) · [WireGuard protocol](https://www.wireguard.com/protocol/)
+Ubiquiti documents Teleport as a WireGuard service. Standard WireGuard uses Curve25519 for key agreement and ChaCha20-Poly1305 for traffic. An optional pre-shared key changes the secrets used in the handshake but leaves those algorithms in place. The reviewed documentation for the original Dream Machine does not establish a CNSA profile for Teleport. Tailscale’s ML-KEM-768 exchange between compatible peers also falls outside this series’ target. [UniFi Teleport](https://help.ui.com/hc/en-us/articles/5246403561495-UniFi-Gateway-Teleport-VPN) · [WireGuard protocol](https://www.wireguard.com/protocol/) · [Tailscale key exchange](https://tailscale.com/blog/pqc-key-exchange)
 
-## What to do now
+## Remote access and interim configurations
 
-**Turn off an unused inbound VPN.** From home Wi-Fi, open **UniFi Network → Settings → VPN** and disable the VPN server or Teleport connection you used to reach home. Disconnect your phone, turn off Wi-Fi, and confirm the old profile can no longer connect over cellular. Leave outbound VPN clients and site-to-site links alone for this check. [UniFi VPN roles](https://help.ui.com/hc/en-us/articles/7951513517079-UniFi-Gateway-Introduction-to-VPNs)
+For an unused inbound service, open **UniFi Network → Settings → VPN** from home Wi-Fi. Disable the specific server or Teleport service and test the old profile over cellular while you still have local administrative access. Identify outbound clients and site-to-site links separately. [UniFi VPN roles](https://help.ui.com/hc/en-us/articles/7951513517079-UniFi-Gateway-Introduction-to-VPNs)
 
-**Need to reach one home computer?** Install current stable Tailscale clients on that computer and your remote device, version 1.106.3 or later. Connect using the home computer’s Tailscale name. Compatible peers use a hybrid ML-KEM-768 handshake by default unless hybrid mode is disabled. An older peer falls back to standard WireGuard. Try your usual task over cellular before retiring Teleport. [Tailscale announcement](https://tailscale.com/blog/pqc-key-exchange) · [Release implementation](https://github.com/tailscale/tailscale/blob/v1.106.3/ipn/ipnlocal/node_backend.go#L299-L301)
+If access is required for covered data, choose endpoints that document the applicable CNSA configuration. For an interim IPsec route, check the IKE key agreement and peer authentication, then inspect the child security association that actually encrypts the traffic. The CNSA 1.0 IPsec profile specifies interoperable combinations, including P-384 and AES-256-GCM. A gateway screen showing only “AES-256” leaves the other parameters unknown. [CNSA IPsec profile](https://www.rfc-editor.org/rfc/rfc9206.html)
 
-**Keeping manual WireGuard?** If your version offers a per-peer pre-shared key, use a unique random 32-byte key for each peer and transfer it privately. It adds protection while the key stays secret. On a visible peer, `wg show` can confirm that a key is configured. How the peers obtained it is a separate question. [WireGuard protocol](https://www.wireguard.com/protocol/)
-
-## What to do later
-
-Watch the release notes for a hybrid VPN exchange supported by both your UDM and your client. When it arrives, reconnect and check the negotiated exchange in the session diagnostics before relying on it for long-lived secrets. [Dream Machine releases](https://www.ui.com/download/software/udm)
+Test the replacement from an external network and confirm which devices it can reach before retiring the old profile. If neither endpoint pair can meet the policy, defer the covered transfer or use a verified alternative. Record the gateway model, firmware, client version and negotiated settings so the next upgrade can be checked against them.
 
 {% assign guide = site.posts | where: 'url', '/quantum-safe/' | first %}{% if guide %}[Quantum Safe series guide]({{ guide.url | relative_url }}){% endif %}

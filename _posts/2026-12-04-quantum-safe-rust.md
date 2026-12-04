@@ -1,20 +1,21 @@
 ---
 layout: post
-title: "Quantum Safe · Enable hybrid TLS in a Rust server"
-description: "Select a rustls provider that can negotiate ML-KEM."
+title: "Quantum Safe · TLS in a Rust server"
+description: "A rustls server negotiates key exchange and traffic encryption through the provider selected by its server configuration."
 tags: [quantum-safe]
 series_part: 6
 permalink: /quantum-safe/rust/
 ---
 
-Two Rust binaries can depend on the same rustls version and offer different key exchanges. The difference can be the cryptographic provider selected when the server builds its TLS configuration.
+In rustls, the cryptographic provider supplies the key exchange groups and cipher suites available to the listener. Two binaries built from the same rustls version can negotiate different connections if their features or selected providers differ. The server configuration also identifies the certificate and how clients are authenticated.
 
-For a service using rustls 0.23, run `cargo tree -e features -i rustls` with the same workspace, target and feature flags used for the release. If Cargo reports multiple versions, qualify the crate name with the version used by your listener. Find where the server creates its `ServerConfig` and which provider it selects. [rustls provider and group defaults](https://docs.rs/rustls/0.23.47/rustls/manual/_05_defaults/index.html)
+## Identify the provider
 
-For the aws-lc-rs path, enable rustls’s `aws_lc_rs` and `prefer-post-quantum` features on the existing 0.23 dependency. The first supplies the hybrid group and the second puts it first in that provider’s default list. If the server builds a config with an explicit provider, use `rustls::crypto::aws_lc_rs::default_provider()` there. An explicit ring provider or hand-written group list can defeat the change even when Cargo shows the expected features.
+Run `cargo tree -e features -i rustls` using the workspace, target and feature flags for the deployed binary. If several versions appear, qualify the package name with the version your listener uses. Trace its `ServerConfig` to the selected provider and inspect the enabled key exchange groups and cipher suites. [rustls provider defaults](https://docs.rs/rustls/0.23.47/rustls/manual/_05_defaults/index.html)
 
-Rebuild and deploy the release binary to staging, then connect directly to the Rust TLS listener. For a Rust app behind a TLS proxy, the public handshake belongs to the proxy. For an app using a different TLS library, check that library’s group support instead.
+A preference for post-quantum groups can put `X25519MLKEM768` first. Check whether the provider actually exposes the P-384/ML-KEM-1024 group through rustls. Support in an underlying library alone is insufficient. If only classical P-384 is available for this policy, check the remaining interim parameters and restrict the provider configuration used by that listener. If neither profile can be enforced, use a verified TLS endpoint for covered requests.
 
+Rebuild and test the deployed binary on staging with a normal client as well as the restricted probe below. If a proxy holds the public certificate, test its listener and any TLS connection to the Rust process separately.
 
 {% include quantum-safe-tls-check.md %}
 

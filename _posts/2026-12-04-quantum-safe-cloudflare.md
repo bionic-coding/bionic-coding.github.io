@@ -1,22 +1,21 @@
 ---
 layout: post
-title: "Quantum Safe · Check both sides of Cloudflare"
-description: "Verify the visitor connection and the separate connection Cloudflare opens to your origin."
+title: "Quantum Safe · TLS at the Cloudflare edge and origin"
+description: "A proxied HTTPS request can use different key exchanges, ciphers and certificates on the visitor and origin connections."
 tags: [quantum-safe]
 series_part: 2
 permalink: /quantum-safe/cloudflare/
 ---
 
-When a visitor opens a proxied site, Cloudflare accepts the browser’s connection. On a cache miss it opens or reuses another connection to the origin. A browser can show a hybrid exchange even when the second hop uses classical TLS.
+Cloudflare terminates TLS at the edge. When it needs content from your origin, it opens or reuses a second connection. Each side establishes its own encryption keys and verifies a different server certificate. The visitor’s browser can report only the first handshake.
 
-Start with a proxied staging hostname whose origin certificate validates under **Full (strict)**. For a conventional HTTPS origin, enable TLS 1.3 and the hybrid group on the origin listener. In the zone’s **SSL/TLS → Overview → Origin connection & post-quantum encryption**, confirm **Automatic key exchange** is on. Cloudflare prefers hybrid when the origin supports it. The older Origin Post-Quantum Encryption API now accepts requests without changing the setting. Cloudflare Tunnel uses a separate transport and has different controls. [Cloudflare origin settings](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/)
+## Visitor and origin connections
 
-Use the handshake check below against the public hostname for the visitor hop. For an origin capability test, replace only the address after `-connect` with the origin address and keep the origin’s configured SNI and certificate name. Run it from an authorized network if the origin restricts access; preserve those restrictions.
+Start with a proxied staging hostname and **Full (strict)** origin verification. Test the public hostname with the handshake check below. For a conventional HTTPS origin, inspect **SSL/TLS → Overview → Origin connection & post-quantum encryption** and the origin listener’s TLS policy. Cloudflare Tunnel uses a different transport. [Origin key exchange settings](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/)
 
-To verify what Cloudflare actually chose, request an uncached staging path and inspect the negotiated group on a **fresh Cloudflare-origin connection** in the origin’s TLS logs. On recent nginx/OpenSSL builds you can log `$ssl_curve` with the request ID. Record the visitor and origin results separately. A direct origin probe alone only establishes capability.
+Cloudflare documents `X25519MLKEM768` among its deployed groups. A dashboard setting that requires hybrid exchange can still select parameters outside this series’ policy. Confirm support for the target group on each hop. If the target is unavailable, verify the full CNSA 1.0 interim configuration for that hop or move covered requests to another route. Enforcing hybrid exchange can affect Workers’ outbound fetches and produce HTTP 525 for an incompatible destination. Test in staging first. [Cloudflare PQ support](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/) · [Origin policy](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/)
 
-The **Post-quantum hybrid** requirement can enforce the group on TLS 1.3 connections after all destinations are ready. It also covers zone Workers’ outbound fetches and can produce HTTP 525 for incompatible destinations. If you require hybrid on every origin connection, also require TLS 1.3 at those listeners. [Cloudflare origin PQ guide](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/)
-
+To test origin capability directly, change the probe’s connection address and keep the origin’s configured SNI and certificate name. Use a network already authorized to reach the origin. To check what Cloudflare actually selected, request uncached content and correlate the request with a fresh Cloudflare-origin handshake in the origin logs. With supported nginx/OpenSSL builds, log `$ssl_curve` alongside the request ID.
 
 {% include quantum-safe-tls-check.md %}
 

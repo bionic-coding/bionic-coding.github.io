@@ -1,18 +1,21 @@
 ---
 layout: post
-title: "Quantum Safe · Enable hybrid TLS in a Go server"
-description: "Check the binary and the curve preferences on the deployed TLS listener."
+title: "Quantum Safe · TLS in a Go server"
+description: "Go’s crypto/tls implementation, the deployed binary and its listener configuration determine the negotiated TLS parameters."
 tags: [quantum-safe]
 series_part: 5
 permalink: /quantum-safe/go/
 ---
 
-A Go web service using the standard library gets its TLS implementation from the Go toolchain. Updating the host’s OpenSSL package leaves that binary’s key exchange behavior unchanged.
+A Go server using `crypto/tls` gets its TLS implementation from the Go toolchain used to compile it. The server certificate authenticates the listener, the key exchange establishes a shared secret, and the selected cipher protects requests. Updating the host’s OpenSSL package leaves this binary’s implementation in place.
 
-On a staging deployment, inspect the actual executable with `go version -m /path/to/server`. Go 1.24 introduced `X25519MLKEM768` in the default groups for `crypto/tls`. Rebuild on a currently supported patched Go toolchain. In the code that constructs the listener’s `tls.Config`, look for `CurvePreferences`. If your ordinary service has no policy requiring a custom list, omit that field to inherit the toolchain’s preferences. Preserve the rest of the configuration, especially certificates and any client-authentication settings. Check the deployed process environment for an old `GODEBUG=tlsmlkem=0` compatibility override. [Go 1.24 crypto/tls changes](https://go.dev/doc/go1.24#crypto/tls) · [Go TLS configuration](https://pkg.go.dev/crypto/tls#Config)
+## Inspect the deployed binary
 
-Roll the new binary out to one instance. Connect to its TLS port with the service’s real SNI name. If an ingress terminates public TLS, test that endpoint separately. A shared rollout can leave an old replica serving a classical exchange, so record the binary version alongside the result.
+Run `go version -m /path/to/server` on the deployed executable. Find the `tls.Config` used by the listener and inspect its `CurvePreferences`. Compare the groups implemented by that Go version with the target, P-384 with ML-KEM-1024. Go’s `X25519MLKEM768` option uses ML-KEM-768. [Go TLS configuration](https://pkg.go.dev/crypto/tls#Config) · [Go 1.24 TLS changes](https://go.dev/doc/go1.24#crypto/tls)
 
+If the target is unavailable, `tls.CurveP384` is the classical interim group. For staging, an explicit `CurvePreferences` list containing that group tests interim key agreement. Check the cipher on a real connection: Go’s `CipherSuites` field configures TLS 1.0–1.2 suites only. If the listener cannot enforce all required TLS 1.3 settings, use an endpoint that can enforce them for covered traffic. Preserve certificate and client-authentication checks.
+
+Roll out to one instance first. Test using the service’s real SNI name, repeat with normal clients, and record the binary version for each replica. If an ingress handles the public handshake, verify it and any internal TLS hop independently.
 
 {% include quantum-safe-tls-check.md %}
 

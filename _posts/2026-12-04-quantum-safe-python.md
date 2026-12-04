@@ -1,24 +1,25 @@
 ---
 layout: post
-title: "Quantum Safe · Enable hybrid TLS for a Python service"
-description: "Change the process that accepts HTTPS for your Python app."
+title: "Quantum Safe · TLS for Python services"
+description: "The HTTPS listener and its linked TLS library determine which groups a Python service can negotiate."
 tags: [quantum-safe]
 series_part: 4
 permalink: /quantum-safe/python/
 ---
 
-Trace one request to your Python service. In a common deployment nginx holds the certificate and forwards HTTP to Gunicorn or Uvicorn. In that setup you can upgrade Python and leave every public handshake exactly as it was.
+Python application code often receives plain HTTP from nginx. In that arrangement nginx presents the certificate and establishes encryption keys with the client. If the Python process accepts HTTPS directly, its SSL context and linked OpenSSL library control those choices.
 
-If nginx owns HTTPS, use a maintained build with an ML-KEM-capable TLS library, such as patched OpenSSL 3.5 or newer. Check `nginx -V` in the deployed image. In the staging TLS server block, replace an old curve allowlist with one that offers the hybrid first:
+## nginx and Python listeners
+
+For nginx, check `nginx -V` inside the deployed image. In a staging listener with a TLS library that supports both groups, the following group list offers the target first and permits the classical interim group. Restrict the list to the target once required peers have migrated.
 
 ```nginx
-ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+ssl_ecdh_curve SecP384r1MLKEM1024:secp384r1;
 ```
 
-Enable TLS 1.3 in the listener’s protocol policy. Validate with `nginx -t` before reloading. The classical entries support older clients. Record which real clients still use them. [nginx SSL module](https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_ecdh_curve)
+Check the TLS version, cipher policy, certificates and client verification separately. Validate with `nginx -t` before reloading. [nginx SSL module](https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_ecdh_curve)
 
-If Python itself accepts HTTPS, run `python -c "import ssl; print(ssl.OPENSSL_VERSION)"` inside the deployed environment. With Python 3.15 and a capable OpenSSL backend, the server’s existing SSLContext can use `ctx.set_groups("X25519MLKEM768:X25519:P-256")`. Apply it to the context the server actually passes to its listener. Keep the existing certificate, client authentication and verification settings. On earlier Python versions, a maintained TLS proxy with verified group support is also an option. [Python SSLContext documentation](https://docs.python.org/3.15/library/ssl.html#ssl.SSLContext.set_groups)
-
+For a Python listener, run `python -c "import ssl; print(ssl.OPENSSL_VERSION)"` in the deployed environment. On Python versions that expose `SSLContext.set_groups`, a supporting backend can use `ctx.set_groups("SecP384r1MLKEM1024:P-384")` on the context actually passed to the listener. If the target group is unavailable, document an interim P-384 configuration that meets the remaining requirements or move the listener to a verified TLS proxy. Preserve the existing authentication settings and check each onward connection. [Python SSLContext documentation](https://docs.python.org/3.15/library/ssl.html#ssl.SSLContext.set_groups)
 
 {% include quantum-safe-tls-check.md %}
 

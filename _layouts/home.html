@@ -30,7 +30,7 @@ layout: default
     {%- assign installments = site.tags['quantum-safe'] | where_exp: 'post', 'post.series_part' | sort: 'series_part' -%}
     {%- assign series = guide | concat: installments -%}
     <ul class="home-list">
-      {%- for post in series -%}
+      {%- for post in series limit: 3 -%}
       <li>
         <a href="{{ post.url | relative_url }}">{% if post.url == '/quantum-safe/' %}Quantum Safe series guide{% else %}{{ post.title | remove_first: 'Quantum Safe · ' }}{% endif %}</a>
         <span class="item-summary">{{ post.description }}</span>
@@ -41,9 +41,10 @@ layout: default
 
   <section class="home-block">
     <h2 class="block-head">Latest articles</h2>
-    {%- if site.posts.size > 0 -%}
+    {%- assign latest = site.posts | where_exp: 'post', "post.series_part == nil and post.url != '/quantum-safe/'" -%}
+    {%- if latest.size > 0 -%}
     <ul class="home-list">
-      {%- for post in site.posts limit: 3 -%}
+      {%- for post in latest limit: 3 -%}
       <li>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         <span class="item-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
